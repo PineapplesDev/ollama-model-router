@@ -1,0 +1,99 @@
+{
+  "name": "ollama-model-router",
+  "version": "0.1.0",
+  "description": "Picks the model and the reasoning effort for each task with a decision model (nimble by default) served by a local Ollama 0.35+. Routes subagent models at agent.spawn and the main loop's effort and model at turn.step, in both directions. Fully local: no API key, nothing leaves the machine. Fails open when Ollama isn't running.",
+  "author": {
+    "name": "Pineapples",
+    "url": "https://www.pineapples.dev"
+  },
+  "repository": "https://github.com/PineapplesDev/ollama-model-router",
+  "license": "MIT",
+  "keywords": ["mod", "function-hooks", "ollama", "routing", "local"],
+  "userConfig": {
+    "provider": {
+      "type": "string",
+      "title": "Backend",
+      "description": "\"ollama\" asks the local decision model; \"builtin\" skips Ollama and uses the engine's own classifier",
+      "default": "ollama",
+      "options": ["ollama", "builtin"]
+    },
+    "ollamaBaseUrl": {
+      "type": "string",
+      "title": "Ollama base URL",
+      "description": "Where Ollama listens; empty uses http://127.0.0.1:11434",
+      "default": ""
+    },
+    "ollamaModel": {
+      "type": "string",
+      "title": "Decision model",
+      "description": "An Ollama decision model: nimble (most confident), tev1 (faster), tev1:0.8b (fastest, least confident); empty uses nimble",
+      "default": ""
+    },
+    "fastModel": {
+      "type": "string",
+      "title": "Fast tier",
+      "description": "Model alias or id for mechanical, local tasks",
+      "default": "haiku"
+    },
+    "balancedModel": {
+      "type": "string",
+      "title": "Balanced tier",
+      "description": "Model alias or id for ordinary engineering work",
+      "default": "sonnet"
+    },
+    "deepModel": {
+      "type": "string",
+      "title": "Deep tier",
+      "description": "Model alias or id for hard or high-stakes work",
+      "default": "opus"
+    },
+    "minUpgradeConfidence": {
+      "type": "number",
+      "title": "Confidence to spend more",
+      "description": "How sure the decision must be to raise the model or the effort; being wrong here costs money, so the bar is low",
+      "default": 0.3
+    },
+    "minDowngradeConfidence": {
+      "type": "number",
+      "title": "Confidence to spend less",
+      "description": "How sure it must be to lower the model or the effort; being wrong here means a task gets too little, so the bar is high",
+      "default": 0.6
+    },
+    "routeSubagentModel": {
+      "type": "boolean",
+      "title": "Route subagent models",
+      "description": "Pick the model of each subagent at agent.spawn (the Agent tool takes no effort)",
+      "default": true
+    },
+    "routeMainEffort": {
+      "type": "boolean",
+      "title": "Route the main loop's effort",
+      "description": "Raise or lower the reasoning effort of the main conversation",
+      "default": true
+    },
+    "routeMainModel": {
+      "type": "boolean",
+      "title": "Route the main loop's model",
+      "description": "Change the model of the main conversation; off by default because switching models mid-session invalidates the prompt cache",
+      "default": false
+    },
+    "timeoutMs": {
+      "type": "number",
+      "title": "Latency budget (ms)",
+      "description": "How long to wait for a decision before letting the request through unchanged",
+      "default": 2500
+    },
+    "maxPromptChars": {
+      "type": "number",
+      "title": "Prompt characters read",
+      "description": "How much of each prompt the decision model reads; its latency grows with the input",
+      "default": 2000
+    },
+    "logDecisions": {
+      "type": "boolean",
+      "title": "Log decisions",
+      "description": "Write each routing decision to the session log",
+      "default": true
+    }
+  }
+}

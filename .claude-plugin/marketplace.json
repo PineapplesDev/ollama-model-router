@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "pineapplesdev",
+  "version": "1.0.0",
+  "description": "Pineapples' Claude Code plugins.",
+  "owner": { "name": "Pineapples", "url": "https://www.pineapples.dev" },
+  "plugins": [
+    {
+      "name": "ollama-model-router",
+      "description": "Route each task's model and reasoning effort with a decision model on a local Ollama",
+      "source": "./plugins/ollama-model-router",
+      "category": "productivity"
+    }
+  ]
+}
