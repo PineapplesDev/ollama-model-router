@@ -43,8 +43,8 @@ Tiers are named by alias (`haiku`, `sonnet`, `opus`, `fable`), not by version.
 - **Main loop** (only when `routeMainModel` is on): a request needs a full id.
   The router learns ids from the requests Claude Code actually sends, main loop
   and subagents, and keeps the newest version it has seen for each family
-  across sessions. Until it has seen one, it uses a built-in table (Haiku 4.5,
-  Sonnet 5, Opus 5.5, Fable 5.1 as of this release).
+  across sessions. Until it has seen one, it uses a built-in table (Haiku 5.5,
+  Sonnet 5.5, Opus 5.5, Fable 5.1 as of this release).
 
 To pin a tier, set its option to a full id such as `claude-opus-5-5`.
 
