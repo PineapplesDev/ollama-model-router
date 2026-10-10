@@ -6,6 +6,10 @@
  * typed choice with a probability distribution out. Nothing leaves the machine
  * and no API key is needed.
  *
+ * Four tiers, cheapest first: fast (haiku), balanced (sonnet), deep (opus) and
+ * frontier (fable). The frontier tier has its own, higher confidence bar, and
+ * setting `frontierModel` to "" turns it off.
+ *
  * Three things it can set, each on its own switch:
  *   agent.spawn  — the model of each subagent (on by default)
  *   turn.step    — the reasoning effort of the main loop (on by default)
@@ -36,6 +40,7 @@
  */
 import type { EngineInterface, Register } from 'claude-code'
 import {
+  activeTiers,
   DEFAULT_BASE_URL,
   DEFAULT_MAX_PROMPT_CHARS,
   DEFAULT_MODEL,
@@ -43,6 +48,7 @@ import {
   describeSetup,
   describeStatus,
   endpoint,
+  learnModelIds,
   pendingDecisions,
   readDecision,
   selectProvider,
@@ -50,7 +56,6 @@ import {
   requestHeaders,
   requestModelId,
   route,
-  TIER_ORDER,
 } from './policy.ts'
 import type { Decision, Effort, PolicyConfig, Provider, Tier } from './policy.ts'
 
@@ -62,6 +67,8 @@ interface ClassifyConfig {
   modelId: string
   timeoutMs: number
   maxPromptChars: number
+  /** The tiers put to the decision model: four, or three with no frontier model set. */
+  offered: readonly Tier[]
 }
 
 /** One classification, fail-open: null on an error, a non-2xx, or a timeout. */
@@ -76,7 +83,7 @@ async function classify(
     // The engine's own small-model classifier answers the same question,
     // without the confidence the policy's threshold reads.
     try {
-      const label = await $.model.classify(prompt, TIER_ORDER)
+      const label = await $.model.classify(prompt, config.offered)
       return label
         ? { tier: label as Tier, confidence: null, risky: null, effort: null, effortConfidence: null }
         : null
@@ -90,7 +97,7 @@ async function classify(
       $.http.fetch(config.url, {
         method: 'POST',
         headers: requestHeaders(),
-        body: requestBody(state, config.modelId, config.maxPromptChars),
+        body: requestBody(state, config.modelId, config.maxPromptChars, config.offered),
       }),
       $.clock.sleep(config.timeoutMs),
     ])
@@ -120,7 +127,7 @@ export const register: Register = (on, options) => {
   const modelId = text('ollamaModel', DEFAULT_MODEL)
   const url = active ? endpoint(text('ollamaBaseUrl', DEFAULT_BASE_URL)) : ''
 
-  const timeoutMs = number('timeoutMs', 2500)
+  const timeoutMs = number('timeoutMs', 3500)
   const maxPromptChars = number('maxPromptChars', DEFAULT_MAX_PROMPT_CHARS)
   const routeSubagentModel = flag('routeSubagentModel', true)
   const routeMainEffort = flag('routeMainEffort', true)
@@ -133,10 +140,20 @@ export const register: Register = (on, options) => {
       fast: text('fastModel', 'haiku'),
       balanced: text('balancedModel', 'sonnet'),
       deep: text('deepModel', 'opus'),
+      // Unlike the others, an empty string is meaningful here: it turns the tier off.
+      frontier: typeof options.frontierModel === 'string' ? (options.frontierModel as string) : 'fable',
     },
     minUpgradeConfidence: number('minUpgradeConfidence', 0.3),
     minDowngradeConfidence: number('minDowngradeConfidence', 0.6),
+    minFrontierConfidence: number('minFrontierConfidence', 0.6),
   }
+  const offered = activeTiers(policy.tiers)
+
+  // Full model ids the engine has been seen to send requests on, by family
+  // alias, kept across sessions in `$.store`. They let a tier named by alias
+  // ("opus") follow the newest model on the main loop, where an id is required.
+  const learned: Record<string, string> = {}
+  let learnedLoaded = false
 
   // The classification waiting for the turn that reads its prompt, and what
   // the current turn settled on. Both are single slots: main-loop turns run
@@ -151,7 +168,7 @@ export const register: Register = (on, options) => {
   let appliedTurnId: string | undefined
   let applied: { model?: string; effort?: Effort } | null = null
 
-  const classifyConfig: ClassifyConfig = { active, url, modelId, timeoutMs, maxPromptChars }
+  const classifyConfig: ClassifyConfig = { active, url, modelId, timeoutMs, maxPromptChars, offered }
   const setupLine = describeSetup(active, url, modelId, {
     subagentModel: routeSubagentModel,
     mainEffort: routeMainEffort,
@@ -182,6 +199,21 @@ export const register: Register = (on, options) => {
   })
 
   on('turn.step', async function* ($, e, next) {
+    // Remember the ids the engine sends requests on, main loop and subagents
+    // alike, once per turn. Best effort; routing never waits on it failing.
+    if (e.index === 0) {
+      try {
+        if (!learnedLoaded) {
+          learnedLoaded = true
+          const stored = await $.store.get('modelIds')
+          if (stored && typeof stored === 'object') Object.assign(learned, stored as Record<string, string>)
+        }
+        if (learnModelIds(learned, [e.model])) await $.store.set('modelIds', { ...learned })
+      } catch {
+        /* the built-in id table still applies */
+      }
+    }
+
     if (!routeMainLoop || e.agentId) return yield* next(e)
 
     // Every request after the first reuses what the turn settled on, so
@@ -195,13 +227,17 @@ export const register: Register = (on, options) => {
     const change: { model?: string; effort?: Effort } = {}
     // The main loop's `model` is sent to the API as written, so an alias
     // becomes its id here; a subagent's (agent.spawn) may stay an alias.
-    if (routeMainModel && routing.model) change.model = requestModelId(routing.model)
+    if (routeMainModel && routing.model) change.model = requestModelId(routing.model, learned)
     if (routeMainEffort && routing.effort) change.effort = routing.effort
 
     appliedTurnId = e.turnId
     applied = Object.keys(change).length > 0 ? change : null
-    // A row in the transcript scrolls away; this line stays on screen.
-    if (logDecisions) $.ui.status(describeStatus(decision, applied))
+    // A row in the transcript scrolls away; this line stays on screen, and it
+    // always names the model and effort the turn runs on, routed or not.
+    if (logDecisions) {
+      const used = { model: change.model ?? e.model, effort: change.effort ?? e.effort }
+      $.ui.status(describeStatus(decision, applied, used))
+    }
 
     if (!applied) {
       // A turn left alone is the common case, and it used to be silent, which

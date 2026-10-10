@@ -1,10 +1,13 @@
 import { expect, test } from 'bun:test'
 import {
+  activeTiers,
   clip,
   DEFAULT_MAX_PROMPT_CHARS,
   effortLevel,
   effortRank,
   endpoint,
+  familyOf,
+  learnModelIds,
   questions,
   describeDecision,
   describeSetup,
@@ -17,13 +20,16 @@ import {
   requestModelId,
   route,
   selectProvider,
+  shortModel,
+  versionOf,
 } from '../hooks/policy.ts'
 import type { Decision, PolicyConfig } from '../hooks/policy.ts'
 
 const config: PolicyConfig = {
-  tiers: { fast: 'haiku', balanced: 'sonnet', deep: 'opus' },
+  tiers: { fast: 'haiku', balanced: 'sonnet', deep: 'opus', frontier: 'fable' },
   minUpgradeConfidence: 0.3,
   minDowngradeConfidence: 0.6,
+  minFrontierConfidence: 0.6,
 }
 
 const answer = (
@@ -350,24 +356,150 @@ test('the status line distinguishes a change from a deliberate no-change', () =>
   expect(describeStatus(null, null)).toBe('ollama · no answer')
 })
 
+// The status line is where someone looks to learn which model a turn ran on,
+// so it names one in every state, not only when the router changed something.
+test('the status line always names the model and effort the turn ran on', () => {
+  const decision = readDecision(answer('fast', { fast: 0.87 }))
+  const used = { model: 'claude-opus-5-5[1m]', effort: 'medium' }
+  expect(describeStatus(decision, null, used)).toBe('ollama · fast 0.87 · kept opus-5-5[1m]/medium')
+  expect(describeStatus(null, null, used)).toBe('ollama · no answer · opus-5-5[1m]/medium')
+  expect(
+    describeStatus(decision, { effort: 'low' }, { model: 'claude-opus-5-5[1m]', effort: 'low' }),
+  ).toBe('ollama · fast 0.87 → opus-5-5[1m]/low')
+  expect(
+    describeStatus(decision, { model: 'claude-haiku-4-5-20251001' }, { model: 'claude-haiku-4-5-20251001' }),
+  ).toBe('ollama · fast 0.87 → haiku-4-5')
+})
+
+test('a model id is shortened for the status line without losing its variant', () => {
+  expect(shortModel('claude-haiku-4-5-20251001')).toBe('haiku-4-5')
+  expect(shortModel('claude-opus-5-5[1m]')).toBe('opus-5-5[1m]')
+  expect(shortModel('claude-fable-5-1')).toBe('fable-5-1')
+  expect(shortModel('my-org/custom')).toBe('my-org/custom')
+})
+
+// --- the fourth tier ----------------------------------------------------------
+
+test('four tiers are offered, or three when no frontier model is configured', () => {
+  expect(activeTiers(config.tiers)).toEqual(['fast', 'balanced', 'deep', 'frontier'])
+  const three = activeTiers({ ...config.tiers, frontier: '' })
+  expect(three).toEqual(['fast', 'balanced', 'deep'])
+  expect(Object.keys((questions(three).tier as { criteria: object }).criteria)).toEqual(['fast', 'balanced', 'deep'])
+  expect(Object.keys((questions().tier as { criteria: object }).criteria)).toContain('frontier')
+  expect(Object.keys(JSON.parse(requestBody({ prompt: 'x' }, 'nimble', 2000, three)).questions.tier.criteria)).toEqual([
+    'fast',
+    'balanced',
+    'deep',
+  ])
+})
+
+test('a confident frontier answer routes to fable', () => {
+  const decision = readDecision(ollamaAnswer('frontier', 0.82))
+  expect(decision?.tier).toBe('frontier')
+  expect(route(decision, on('claude-opus-5-5'), config).model).toBe('fable')
+  expect(route(decision, on('claude-sonnet-5'), config).model).toBe('fable')
+})
+
+// The most expensive tier does not ride in on the lenient upgrade bar.
+test('going up into the frontier tier needs its own, higher bar', () => {
+  const unsure = readDecision(ollamaAnswer('frontier', 0.45))
+  expect(route(unsure, on('claude-opus-5-5'), config).model).toBeNull()
+  // The same confidence is still enough for an ordinary upgrade.
+  expect(route(readDecision(ollamaAnswer('deep', 0.45)), on('claude-sonnet-5'), config).model).toBe('opus')
+  // And an answer with no confidence at all never reaches the frontier.
+  const none = readDecision(JSON.stringify({ answers: { tier: { type: 'choice', choice: 'frontier' } } }))
+  expect(route(none, on('claude-opus-5-5'), config).model).toBeNull()
+})
+
+test('leaving the frontier tier is a downgrade and needs the high bar', () => {
+  expect(route(readDecision(ollamaAnswer('balanced', 0.5)), on('claude-fable-5-1'), config).model).toBeNull()
+  expect(route(readDecision(ollamaAnswer('balanced', 0.9)), on('claude-fable-5-1'), config).model).toBe('sonnet')
+})
+
+test('risk raises a task to deep, never to the frontier, and never lowers a frontier answer', () => {
+  const riskyFast = readDecision(ollamaAnswer('fast', 0.98, 0.9))
+  expect(route(riskyFast, on('claude-sonnet-5'), config).model).toBe('opus')
+  const riskyFrontier = readDecision(ollamaAnswer('frontier', 0.9, 0.9))
+  expect(route(riskyFrontier, on('claude-sonnet-5'), config).model).toBe('fable')
+})
+
+test('a frontier answer with the tier turned off means the deep tier', () => {
+  const off = { ...config, tiers: { ...config.tiers, frontier: '' } }
+  expect(route(readDecision(ollamaAnswer('frontier', 0.9)), on('claude-sonnet-5'), off).model).toBe('opus')
+})
+
+test('fable ranks above opus on the ladder', () => {
+  expect(rankOf('claude-fable-5-1', config.tiers)).toBe(3)
+  expect(rankOf('claude-opus-5-5[1m]', config.tiers)).toBe(2)
+  expect(familyOf('claude-opus-5-5[1m]')).toBe('opus')
+  expect(familyOf('gpt-something')).toBeNull()
+})
+
+// --- always the latest model --------------------------------------------------
+//
+// A tier named by alias follows whatever the engine resolves that alias to.
+// Subagents get that for free; the main loop needs an id, so the router
+// remembers the ids it sees the engine use.
+
+test('ids the engine resolved are learned by family and win over the built-in table', () => {
+  const learned: Record<string, string> = {}
+  expect(learnModelIds(learned, ['claude-opus-5-5[1m]'])).toBe(true)
+  expect(learned).toEqual({ opus: 'claude-opus-5-5[1m]' })
+  expect(
+    learnModelIds(learned, [
+      'claude-haiku-6-0-20270101',
+      'claude-sonnet-5-5',
+      // Not Claude ids: nothing to learn from an alias or another vendor.
+      'fable',
+      'gpt-something',
+    ]),
+  ).toBe(true)
+  expect(learned).toEqual({
+    opus: 'claude-opus-5-5[1m]',
+    haiku: 'claude-haiku-6-0-20270101',
+    sonnet: 'claude-sonnet-5-5',
+  })
+  // Nothing new: reports no change, so nothing is written to the store.
+  expect(learnModelIds(learned, ['claude-opus-5-5[1m]'])).toBe(false)
+
+  expect(requestModelId('haiku', learned)).toBe('claude-haiku-6-0-20270101')
+  expect(requestModelId('opus', learned)).toBe('claude-opus-5-5[1m]')
+  // Not learned yet: the built-in table answers.
+  expect(requestModelId('fable', learned)).toBe('claude-fable-5-1')
+})
+
+// A subagent pinned to an older model must not drag the alias backwards.
+test('a family only moves forward to a newer version', () => {
+  const learned: Record<string, string> = { opus: 'claude-opus-5-5[1m]', haiku: 'claude-haiku-4-5-20251001' }
+  expect(learnModelIds(learned, ['claude-opus-4-8', 'claude-opus-5', 'claude-opus-5-5'])).toBe(false)
+  expect(learned.opus).toBe('claude-opus-5-5[1m]')
+  expect(learnModelIds(learned, ['claude-opus-6', 'claude-haiku-5-5'])).toBe(true)
+  expect(learned).toEqual({ opus: 'claude-opus-6', haiku: 'claude-haiku-5-5' })
+
+  expect(versionOf('claude-opus-5-5[1m]')).toEqual([5, 5])
+  expect(versionOf('claude-haiku-4-5-20251001')).toEqual([4, 5])
+  expect(versionOf('claude-sonnet-5')).toEqual([5])
+})
+
 // `turn.step`'s `model` goes to the API as written, so a family alias has to
 // become an id there; the engine refuses "haiku" on a request.
 test('a family alias resolves to a full id for the main loop', () => {
   expect(requestModelId('haiku')).toBe('claude-haiku-4-5-20251001')
   expect(requestModelId('Sonnet')).toBe('claude-sonnet-5')
-  expect(requestModelId('opus')).toBe('claude-opus-5')
+  expect(requestModelId('opus')).toBe('claude-opus-5-5')
+  expect(requestModelId('fable')).toBe('claude-fable-5-1')
 })
 
 test('a full id or an unknown name is passed through unchanged', () => {
   expect(requestModelId('claude-haiku-4-5-20251001')).toBe('claude-haiku-4-5-20251001')
-  expect(requestModelId('claude-opus-5[1m]')).toBe('claude-opus-5[1m]')
+  expect(requestModelId('claude-opus-5-5[1m]')).toBe('claude-opus-5-5[1m]')
   expect(requestModelId('my-org/custom')).toBe('my-org/custom')
 })
 
-// Staying in the same tier is not a change, so a session on `claude-opus-5[1m]`
+// Staying in the same tier is not a change, so a session on `claude-opus-5-5[1m]`
 // keeps its 1M-context id when the decision is `deep`.
 test('a decision for the tier the session already runs keeps its exact id', () => {
   const decision = readDecision(answer('deep', { deep: 0.95 }))
-  const routing = route(decision, { model: 'claude-opus-5[1m]', effort: 'medium' }, config)
+  const routing = route(decision, { model: 'claude-opus-5-5[1m]', effort: 'medium' }, config)
   expect(routing.model).toBeNull()
 })

@@ -16,12 +16,14 @@
 
 export type Provider = 'ollama'
 
-export type Tier = 'fast' | 'balanced' | 'deep'
+export type Tier = 'fast' | 'balanced' | 'deep' | 'frontier'
 
 export interface Tiers {
   fast: string
   balanced: string
   deep: string
+  /** The top tier. Empty turns it off, and the router works with three. */
+  frontier: string
 }
 
 export interface Decision {
@@ -41,7 +43,12 @@ export const EFFORT_ORDER = ['low', 'medium', 'high', 'xhigh'] as const
 
 export type Effort = (typeof EFFORT_ORDER)[number]
 
-export const TIER_ORDER: readonly Tier[] = ['fast', 'balanced', 'deep']
+export const TIER_ORDER: readonly Tier[] = ['fast', 'balanced', 'deep', 'frontier']
+
+/** The tiers in play: all four, or three when no frontier model is configured. */
+export function activeTiers(tiers: Tiers): readonly Tier[] {
+  return tiers.frontier ? TIER_ORDER : TIER_ORDER.filter(tier => tier !== 'frontier')
+}
 
 /**
  * How each tier is described to the decision model. Deliberately about the
@@ -52,6 +59,8 @@ const TIER_CRITERIA: Record<Tier, string> = {
   balanced:
     'Ordinary engineering: implement a well-specified change across a few files, write tests, fix a clearly described bug, review a small diff.',
   deep: 'Hard or high-stakes: architecture and design, debugging a failure whose cause is unknown, security, data migrations, concurrency, anything touching production or money.',
+  frontier:
+    'The hardest open-ended work, where a strong model would still struggle: a long autonomous project across many files or systems, novel algorithm or research design, untangling a large unfamiliar codebase with no clear starting point. Rare; most hard tasks are deep, not this.',
 }
 
 const EFFORT_RUBRIC = ['almost none', 'some', 'a lot', 'as much as possible'] as const
@@ -76,13 +85,16 @@ export function endpoint(baseUrl: string): string {
   return `${baseUrl.replace(/\/+$/, '')}/v1/systemone`
 }
 
-/** The `questions` map: a tier choice, an effort score, and a yes/no on risk. */
-export function questions(): Record<string, unknown> {
+/**
+ * The `questions` map: a tier choice, an effort score, and a yes/no on risk.
+ * Only the tiers in `offered` are put to the decision model.
+ */
+export function questions(offered: readonly Tier[] = TIER_ORDER): Record<string, unknown> {
   return {
     tier: {
       type: 'choice',
       instructions: 'Which is the cheapest tier that can complete this coding task well?',
-      criteria: TIER_CRITERIA,
+      criteria: Object.fromEntries(offered.map(tier => [tier, TIER_CRITERIA[tier]])),
     },
     effort: {
       type: 'score',
@@ -110,9 +122,10 @@ export function requestBody(
   state: Record<string, unknown>,
   model: string,
   maxChars = DEFAULT_MAX_PROMPT_CHARS,
+  offered: readonly Tier[] = TIER_ORDER,
 ): string {
   const clipped = Object.fromEntries(Object.entries(state).map(([key, value]) => [key, clip(value, maxChars)]))
-  return JSON.stringify({ model, state: clipped, questions: questions() })
+  return JSON.stringify({ model, state: clipped, questions: questions(offered) })
 }
 
 /** The request headers. Ollama needs no key. */
@@ -121,7 +134,7 @@ export function requestHeaders(): Record<string, string> {
 }
 
 function isTier(value: unknown): value is Tier {
-  return value === 'fast' || value === 'balanced' || value === 'deep'
+  return value === 'fast' || value === 'balanced' || value === 'deep' || value === 'frontier'
 }
 
 /**
@@ -201,9 +214,19 @@ export function rankOf(model: string, tiers: Tiers): number | null {
     const configured = tiers[tier].toLowerCase()
     if (configured && lowered.includes(configured)) return index
   }
-  if (lowered.includes('haiku')) return 0
-  if (lowered.includes('sonnet')) return 1
-  if (lowered.includes('opus')) return 2
+  const family = familyOf(lowered)
+  return family ? FAMILY_RANK[family] : null
+}
+
+/** Where each model family sits on the tier ladder, cheapest first. */
+const FAMILY_RANK = { haiku: 0, sonnet: 1, opus: 2, fable: 3 } as const
+
+export type Family = keyof typeof FAMILY_RANK
+
+/** The family a model id or alias belongs to (`claude-opus-5-5[1m]` is `opus`), or null. */
+export function familyOf(model: string): Family | null {
+  const lowered = model.toLowerCase()
+  for (const family of Object.keys(FAMILY_RANK) as Family[]) if (lowered.includes(family)) return family
   return null
 }
 
@@ -219,16 +242,66 @@ export function rankOf(model: string, tiers: Tiers): number | null {
 const ALIAS_IDS: Record<string, string> = {
   haiku: 'claude-haiku-4-5-20251001',
   sonnet: 'claude-sonnet-5',
-  opus: 'claude-opus-5',
+  opus: 'claude-opus-5-5',
+  fable: 'claude-fable-5-1',
 }
 
 /**
  * What to write into `turn.step`'s `model`: a full id as given, or the id
  * behind a family alias. Anything else is returned unchanged for the engine
  * to judge.
+ *
+ * `learned` wins over the built-in table. It holds ids the engine itself
+ * resolved in this install (see `learnModelIds`), so an alias keeps pointing
+ * at the newest model after a release without this file changing.
  */
-export function requestModelId(model: string): string {
-  return ALIAS_IDS[model.trim().toLowerCase()] ?? model
+export function requestModelId(model: string, learned: Record<string, string> = {}): string {
+  const alias = model.trim().toLowerCase()
+  return learned[alias] ?? ALIAS_IDS[alias] ?? model
+}
+
+/** The version in a model id as numbers (`claude-opus-5-5[1m]` is [5, 5]); the date stamp is not part of it. */
+export function versionOf(model: string): number[] {
+  const tail = model.toLowerCase().replace(/\[.*$/, '').split(/haiku|sonnet|opus|fable/)[1] ?? ''
+  return tail.split('-').filter(part => /^\d{1,3}$/.test(part)).map(Number)
+}
+
+function newer(a: number[], b: number[]): boolean {
+  for (let index = 0; index < Math.max(a.length, b.length); index++) {
+    const left = a[index] ?? 0
+    const right = b[index] ?? 0
+    if (left !== right) return left > right
+  }
+  return false
+}
+
+/**
+ * Adds to `known` the full ids the engine has been seen to send requests on,
+ * keyed by family alias. Every id comes from the engine's own resolution (the
+ * `model` of a `turn.step`, main loop or subagent), never from a guess.
+ *
+ * A family only ever moves forward: an id replaces the known one when its
+ * version is higher, so a subagent pinned to an older model cannot drag the
+ * alias back. Returns true when anything changed.
+ */
+export function learnModelIds(known: Record<string, string>, seen: readonly string[]): boolean {
+  let changed = false
+  for (const id of seen) {
+    const family = familyOf(id)
+    // Only a real id teaches anything: an alias resolved to itself does not.
+    if (!family || !id.startsWith('claude-')) continue
+    const current = known[family]
+    if (current === id) continue
+    if (current && !newer(versionOf(id), versionOf(current))) continue
+    known[family] = id
+    changed = true
+  }
+  return changed
+}
+
+/** A model id short enough for the status line: `claude-opus-5-5[1m]` is `opus-5-5[1m]`. */
+export function shortModel(model: string): string {
+  return model.replace(/^claude-/, '').replace(/-\d{8}(?=$|\[)/, '')
 }
 
 export interface PolicyConfig {
@@ -243,6 +316,11 @@ export interface PolicyConfig {
    * by too small a model or too little thought, so the bar is high.
    */
   minDowngradeConfidence: number
+  /**
+   * How sure it must be to go up into the frontier tier. That tier costs the
+   * most, so it gets its own bar above the ordinary upgrade one.
+   */
+  minFrontierConfidence: number
 }
 
 export interface Routing {
@@ -267,13 +345,21 @@ function allowed(
   current: number | null,
   confidence: number | null,
   config: PolicyConfig,
+  // True for a model tier; false for an effort rank, whose top rung is not the frontier tier.
+  frontier = false,
 ): boolean {
   if (current !== null && wanted === current) return false
   const isDowngrade = current !== null && wanted < current
-  const bar = isDowngrade ? config.minDowngradeConfidence : config.minUpgradeConfidence
+  const intoFrontier = !isDowngrade && frontier && wanted === TIER_ORDER.indexOf('frontier')
+  const bar = isDowngrade
+    ? config.minDowngradeConfidence
+    : intoFrontier
+      ? Math.max(config.minUpgradeConfidence, config.minFrontierConfidence)
+      : config.minUpgradeConfidence
   // An answer with no confidence (the built-in classifier) clears the upgrade bar but never the
   // downgrade one: spending less on an unmeasured hunch is the bad trade.
-  if (confidence === null) return !isDowngrade
+  // ...and never the frontier one: the most expensive tier needs a measured answer.
+  if (confidence === null) return !isDowngrade && !intoFrontier
   return confidence >= bar
 }
 
@@ -292,11 +378,15 @@ export function route(
   let effortScore = decision.effort
   let forced = false
 
-  // Carrying out something final is never worth the saving: take the deep
-  // tier and real reasoning, whatever the cheaper answer said, and skip the
-  // thresholds — this is the one case that is not a confidence question.
+  // A frontier answer with no frontier model configured means the deep tier.
+  if (tier === 'frontier' && !config.tiers.frontier) tier = 'deep'
+
+  // Carrying out something final is never worth the saving: take at least the
+  // deep tier and real reasoning, whatever the cheaper answer said, and skip
+  // the thresholds — this is the one case that is not a confidence question.
+  // Risk raises the floor to deep; it does not send a task to the frontier.
   if (decision.risky !== null && decision.risky > 0.7) {
-    tier = 'deep'
+    if (TIER_ORDER.indexOf(tier) < TIER_ORDER.indexOf('deep')) tier = 'deep'
     effortScore = Math.max(effortScore ?? 0, 2)
     forced = true
   }
@@ -308,7 +398,7 @@ export function route(
   const model =
     wantedModel &&
     wantedModel !== current.model &&
-    (forced || allowed(wantedTier, currentTier, decision.confidence, config))
+    (forced || allowed(wantedTier, currentTier, decision.confidence, config, true))
       ? wantedModel
       : null
 
@@ -439,10 +529,14 @@ export function describeDecision(decision: Decision | null, ms: number | null): 
 export function describeStatus(
   decision: Decision | null,
   change: { model?: string; effort?: Effort } | null,
+  // What the turn actually ran on, after any change. Always shown, so the
+  // status line answers "which model was that?" whether or not it was routed.
+  used?: { model: string; effort?: string | number },
 ): string {
-  if (!decision) return 'ollama · no answer'
+  const ran = used ? `${shortModel(used.model)}${used.effort === undefined ? '' : `/${used.effort}`}` : ''
+  if (!decision) return ran ? `ollama · no answer · ${ran}` : 'ollama · no answer'
   const asked = `${decision.tier} ${reported(decision.confidence)}`
-  if (!change) return `ollama · ${asked} · unchanged`
-  const to = [change.model, change.effort].filter(Boolean).join('/')
+  if (!change) return ran ? `ollama · ${asked} · kept ${ran}` : `ollama · ${asked} · unchanged`
+  const to = ran || [change.model, change.effort].filter(Boolean).join('/')
   return `ollama · ${asked} → ${to}`
 }
