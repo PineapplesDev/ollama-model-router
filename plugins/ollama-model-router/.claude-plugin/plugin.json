@@ -1,6 +1,6 @@
 {
   "name": "ollama-model-router",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Picks the model and the reasoning effort for each task with a decision model (nimble by default) served by a local Ollama 0.35+. Four tiers (haiku, sonnet, opus, fable), routed in both directions: subagent models at agent.spawn, the main loop's effort and model at turn.step. The status line always names the model a turn ran on. Fully local: no API key, nothing leaves the machine. Fails open when Ollama isn't running.",
   "author": {
     "name": "Pineapples",

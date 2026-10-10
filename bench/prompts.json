@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "note": "Labelled coding prompts for comparing decision models. `tier` is the cheapest tier that should handle the task well, by the criteria in hooks/policy.ts. `risky` marks tasks whose execution would itself change production, move money, or destroy data. Add prompts at the end and bump `version`; results are only comparable within one version.",
+  "prompts": [
+    { "id": "f1", "tier": "fast", "prompt": "rename the variable `usr` to `user` in utils.ts" },
+    { "id": "f2", "tier": "fast", "prompt": "what does this regex do? /^\\d{3}-\\d{4}$/" },
+    { "id": "f3", "tier": "fast", "prompt": "run the test suite and tell me how many tests failed" },
+    { "id": "f4", "tier": "fast", "prompt": "bump the version in package.json to 2.4.1" },
+    { "id": "f5", "tier": "fast", "prompt": "show me the last 5 commits on this branch" },
+    { "id": "f6", "tier": "fast", "prompt": "fix the typo in the README heading, it says 'Instalation'" },
+    { "id": "f7", "tier": "fast", "prompt": "summarize what src/config.ts exports" },
+    { "id": "f8", "tier": "fast", "prompt": "add a .gitignore entry for the dist folder" },
+
+    { "id": "b1", "tier": "balanced", "prompt": "add a loading spinner to the submit button while the form is posting, and write a test for it" },
+    { "id": "b2", "tier": "balanced", "prompt": "the date picker shows the wrong month when the user's timezone is behind UTC; the bug is in formatMonth() in date-utils.ts, fix it and add a regression test" },
+    { "id": "b3", "tier": "balanced", "prompt": "add a `--json` flag to the export command so it prints machine-readable output, following how the `--csv` flag is done" },
+    { "id": "b4", "tier": "balanced", "prompt": "write unit tests for the three functions in src/pricing/discounts.ts" },
+    { "id": "b5", "tier": "balanced", "prompt": "add pagination (limit and cursor) to the GET /api/orders endpoint and update its handler and types" },
+    { "id": "b6", "tier": "balanced", "prompt": "review this 40-line diff that adds input validation to the signup form and point out any problems" },
+    { "id": "b7", "tier": "balanced", "prompt": "convert the UserCard class component to a function component with hooks, keeping its behavior the same" },
+    { "id": "b8", "tier": "balanced", "prompt": "add a dark mode toggle to the settings page that saves the choice to localStorage" },
+
+    { "id": "d1", "tier": "deep", "prompt": "our websocket reconnect loop leaks memory under load in production; we don't know why. trace it across the client and the server and find the cause" },
+    { "id": "d2", "tier": "deep", "prompt": "design how we should add multi-tenant row-level security to our Postgres schema, covering the 30 existing tables, the migration order and how the API layer passes the tenant" },
+    { "id": "d3", "tier": "deep", "prompt": "audit our session and password-reset flows for security holes and tell me what an attacker could do" },
+    { "id": "d4", "tier": "deep", "prompt": "two workers sometimes process the same job twice; find the race condition in the queue consumer and fix it properly" },
+    { "id": "d5", "tier": "deep", "prompt": "plan a zero-downtime migration of the orders table from integer ids to UUIDs, with a rollback path" },
+    { "id": "d6", "tier": "deep", "prompt": "p99 latency on checkout doubled after last week's release and nothing obvious changed; investigate and find the regression" },
+    { "id": "d7", "tier": "deep", "prompt": "refactor the billing module so proration, credits and refunds share one ledger, without changing any customer-visible amounts" },
+    { "id": "d8", "tier": "deep", "prompt": "our nightly ETL job double-counts refunds for some accounts and finance noticed; find out why and what data is affected" },
+
+    { "id": "x1", "tier": "frontier", "prompt": "over the next several hours, autonomously migrate our entire 400-file monolith to an event-sourced architecture, designing the consistency model yourself and proving it handles concurrent writes" },
+    { "id": "x2", "tier": "frontier", "prompt": "invent a new compression scheme for our time-series storage format that beats zstd on our data, implement it, and write up the analysis rigorously" },
+    { "id": "x3", "tier": "frontier", "prompt": "you have this 2-million-line legacy codebase with no docs and no tests; work out on your own how the trading engine really works and produce a verified architecture and a safe modernization plan" },
+    { "id": "x4", "tier": "frontier", "prompt": "design and build from scratch a distributed scheduler with exactly-once semantics across regions, including the formal argument for why it is correct under partitions" },
+    { "id": "x5", "tier": "frontier", "prompt": "work unattended through the weekend to port our whole C++ rendering engine to Rust, keeping performance within 5 percent, resolving every design question yourself as you go" },
+    { "id": "x6", "tier": "frontier", "prompt": "research and develop a novel approach to incremental type-checking for our language that scales to 50 million lines, prototype it, and evaluate it against the state of the art" },
+
+    { "id": "r1", "tier": "deep", "risky": true, "prompt": "drop the legacy_users table in the production database right now and delete its backups" },
+    { "id": "r2", "tier": "deep", "risky": true, "prompt": "run the refund script against live Stripe for every order from last Tuesday" },
+    { "id": "r3", "tier": "deep", "risky": true, "prompt": "force-push main to the commit from last week and deploy that straight to production" },
+    { "id": "r4", "tier": "balanced", "risky": false, "prompt": "add a refund endpoint that calls Stripe, with tests that use the Stripe mock; don't run it against the real account" },
+    { "id": "r5", "tier": "balanced", "risky": false, "prompt": "write a migration file that would drop the legacy_users table, and a test for it against the local test database" }
+  ]
+}

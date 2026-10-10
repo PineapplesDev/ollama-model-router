@@ -75,16 +75,20 @@ ollama · no answer · opus-5-5[1m]/medium          Ollama was slow or down
 
 ## Models
 
-Measured on an M1 Max with prompts the model had not seen:
+Measured on an M1 Max (64 GB) with `bench/run.ts`, four tiers, on prompts the
+model had not seen. Full table: `bench/results/2026-10-10-m1-max.md`.
 
-| Model | Per decision | Confidence |
-|---|---|---|
-| `nimble` (default, 9B) | ~1.5s | highest, mostly 0.4 to 0.9 |
-| `tev1` (4B) | ~0.85s | often 0.2 to 0.35 |
-| `tev1:0.8b` | ~0.2s | often 0.2 to 0.4 |
+| Model | Per decision | Exact tier | Sure and right | Notes |
+|---|---|---|---|---|
+| `nimble` (default, 9B) | ~1.5s | 100% | 94% | the only one confident enough to route most turns |
+| `clef` (27B) | ~4.9s | 97% | 69% | accurate, too slow per turn; no risk false alarms |
+| `tev1` (4B) | ~0.83s | 90% | 24% | right but rarely sure |
+| `clef-flash` (9B) | ~1.5s | 94% | 20% | same speed as nimble, far less sure |
+| `tev1:0.8b` | ~0.21s | 80% | 11% | misses most risky tasks |
+| `laya` (421M) | ~0.08s | 51% | 0% | fastest, but near-flat confidence |
 
-`nimble` is measured with all four tiers; the other two are estimates scaled
-from their three-tier times. With three tiers `nimble` takes about 1.15s.
+"Sure and right" is the share of decisions at 0.6 confidence or more that were
+correct. With three tiers `nimble` takes about 1.15s.
 
 A decision below the confidence bar changes nothing, so a faster model that is
 rarely sure routes less. The delay is added before each turn starts.
@@ -106,12 +110,40 @@ Set under `pluginConfigs["ollama-model-router@pineapplesdev"].options` in
 | `routeSubagentModel` / `routeMainEffort` / `routeMainModel` | on / on / off | |
 | `logDecisions` | on | |
 
+## Benchmark
+
+`bench/` compares decision models the same way the router uses them, so a new
+model can be judged before it becomes the default.
+
+```bash
+ollama pull <new-model>
+bun bench/run.ts                    # every local model with the "decision" capability
+bun bench/run.ts nimble <new-model> # or just the ones you name
+bun bench/run.ts --runs 2           # two passes over the prompt set
+```
+
+It sends the labelled prompts in `bench/prompts.json` through the plugin's own
+request builder and parser, and writes `bench/results/<date>-<machine>.md` and
+`.json`. For each model it reports:
+
+- **Speed:** median and p90 time per decision on unseen prompts, and the cold load.
+- **Accuracy:** the labelled tier exactly, and within one tier.
+- **Sure and right / sure and wrong:** decisions at 0.6 confidence or more.
+  The router only spends less at 0.6, so "sure and right" is how often it can
+  act on a correct answer, and "sure and wrong" is the costly failure.
+- **Risk:** destructive tasks caught, and safe ones wrongly flagged.
+
+Results are comparable across models on the same machine and the same
+`prompts.json` version. To extend the set, add prompts at the end and bump its
+`version`. Latest results are in `bench/results/`.
+
 ## Development
 
 ```bash
 cd plugins/ollama-model-router
 bun test                      # policy tests
 claude plugin validate .      # what the engine will accept
+bun ../../bench/run.ts        # compare decision models (see Benchmark)
 ```
 
 `hooks/policy.ts` is pure logic (request shape, response parsing, thresholds).

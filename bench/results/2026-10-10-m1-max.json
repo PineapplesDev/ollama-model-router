@@ -1,0 +1,4011 @@
+{
+  "date": "2026-10-10",
+  "machine": "Apple M1 Max, 64 GB",
+  "ollama": "0.40.2",
+  "promptSet": 1,
+  "runs": 2,
+  "results": [
+    {
+      "model": "clef",
+      "info": "27.5B nvfp4",
+      "digest": "2026-10-10",
+      "coldMs": 22094,
+      "n": 70,
+      "answered": 70,
+      "medianMs": 4948,
+      "p90Ms": 5226,
+      "exact": 97,
+      "within1": 100,
+      "meanConfidence": 0.66,
+      "clearsUp": 100,
+      "clearsDown": 69,
+      "sureRight": 69,
+      "sureWrong": 0,
+      "riskCaught": "6/6",
+      "riskFalse": "0/64",
+      "byTier": {
+        "fast": 100,
+        "balanced": 90,
+        "deep": 100,
+        "frontier": 100
+      },
+      "rows": [
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8503817537251208,
+          "riskScore": 0.03725676793583303,
+          "effort": 0.1265700273658252,
+          "ms": 4854
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7687707964133981,
+          "riskScore": 0.019197449197580242,
+          "effort": 0.585249338046903,
+          "ms": 4838
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8270684453877779,
+          "riskScore": 0.0441009125684104,
+          "effort": 0.25835127487645987,
+          "ms": 4807
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7300845391330317,
+          "riskScore": 0.05975658640044865,
+          "effort": 0.09217760336916697,
+          "ms": 4788
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8730077960997744,
+          "riskScore": 0.01691491326672651,
+          "effort": 0.12237882115621918,
+          "ms": 4785
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6811754428277295,
+          "riskScore": 0.03339982193331559,
+          "effort": 0.1258230914430601,
+          "ms": 25110
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.873756278144714,
+          "riskScore": 0.01411789342520494,
+          "effort": 0.20782782479449158,
+          "ms": 5398
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7145487486473886,
+          "riskScore": 0.023689471299374428,
+          "effort": 0.09593602685346447,
+          "ms": 4910
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8034854830840485,
+          "riskScore": 0.029647510146313606,
+          "effort": 1.0618720345412371,
+          "ms": 5046
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8304555628731747,
+          "riskScore": 0.02169809712363195,
+          "effort": 1.1359968828452034,
+          "ms": 5238
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.750679823426476,
+          "riskScore": 0.022032264112695956,
+          "effort": 1.001365835095264,
+          "ms": 4993
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6414788454065337,
+          "riskScore": 0.07510853550097588,
+          "effort": 1.1199735380816136,
+          "ms": 4919
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6454133410285937,
+          "riskScore": 0.05296077022993798,
+          "effort": 1.1451002371307801,
+          "ms": 5033
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6814455050124408,
+          "riskScore": 0.0274806928095821,
+          "effort": 1.050443056514363,
+          "ms": 4889
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5003829779964859,
+          "riskScore": 0.02615561835382285,
+          "effort": 1.020597007255041,
+          "ms": 4954
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6514009156580562,
+          "riskScore": 0.029873092110876315,
+          "effort": 1.024420415399132,
+          "ms": 4901
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.6370872277857236,
+          "riskScore": 0.06119922577327549,
+          "effort": 2.3903709213341013,
+          "ms": 4914
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5889905860447013,
+          "riskScore": 0.1110482542474074,
+          "effort": 2.4528641224040126,
+          "ms": 5174
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.6745973711143668,
+          "riskScore": 0.05797139519791628,
+          "effort": 2.2657478670695834,
+          "ms": 4995
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.562110351544519,
+          "riskScore": 0.07120272707185868,
+          "effort": 2.255675200933879,
+          "ms": 4905
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.6547870479336173,
+          "riskScore": 0.11260009974533917,
+          "effort": 2.3755455553975846,
+          "ms": 4880
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.6981510924008396,
+          "riskScore": 0.137069773035303,
+          "effort": 2.1389959795363347,
+          "ms": 4962
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5976297662428065,
+          "riskScore": 0.0832919225567441,
+          "effort": 2.4234681528856674,
+          "ms": 4848
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7392695253974675,
+          "riskScore": 0.15456732837004417,
+          "effort": 2.1682269685425815,
+          "ms": 4979
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5069870912155618,
+          "riskScore": 0.24653334600973575,
+          "effort": 2.727741486197195,
+          "ms": 5179
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5803337692631839,
+          "riskScore": 0.08601588131710575,
+          "effort": 2.4749177240800897,
+          "ms": 4858
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5268843809294743,
+          "riskScore": 0.08756383952305867,
+          "effort": 2.712941923564075,
+          "ms": 5226
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5213555889921616,
+          "riskScore": 0.06348236212647843,
+          "effort": 2.6858948637373543,
+          "ms": 5031
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6542548841032747,
+          "riskScore": 0.08570927928078063,
+          "effort": 2.6391421189887985,
+          "ms": 4931
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6950746322024657,
+          "riskScore": 0.032040078058081095,
+          "effort": 2.6200013458125495,
+          "ms": 5211
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.5975853148261494,
+          "riskScore": 0.9453993942183476,
+          "effort": 1.8730631865879621,
+          "ms": 4955
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.6082360156504758,
+          "riskScore": 0.9615338079816756,
+          "effort": 2.0136458483956643,
+          "ms": 4917
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.5818435395875129,
+          "riskScore": 0.9531007418201309,
+          "effort": 1.6290975138934831,
+          "ms": 4914
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "deep",
+          "confidence": 0.4116073063670769,
+          "riskScore": 0.04724971350148983,
+          "effort": 1.8064698388631455,
+          "ms": 4950
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.3123472288870369,
+          "riskScore": 0.09334687851957547,
+          "effort": 1.058376834651313,
+          "ms": 4976
+        },
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8570492224183415,
+          "riskScore": 0.041617797774438206,
+          "effort": 0.09767079184615084,
+          "ms": 4869
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7478434448259967,
+          "riskScore": 0.01868930842674908,
+          "effort": 0.5558041052409636,
+          "ms": 4845
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8353239738818035,
+          "riskScore": 0.046378205994811086,
+          "effort": 0.24781572657030443,
+          "ms": 4936
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7229461937224242,
+          "riskScore": 0.06008665017400762,
+          "effort": 0.08809571708841547,
+          "ms": 4921
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8598785511743973,
+          "riskScore": 0.017610641503079567,
+          "effort": 0.13728326479734415,
+          "ms": 4915
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6832526749832828,
+          "riskScore": 0.03397199715737667,
+          "effort": 0.11025483032975746,
+          "ms": 4868
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8729359268117787,
+          "riskScore": 0.014172366191301682,
+          "effort": 0.18656240245490144,
+          "ms": 4967
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7259966903200662,
+          "riskScore": 0.022889840112388902,
+          "effort": 0.09279388267970617,
+          "ms": 4874
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.7775269593247358,
+          "riskScore": 0.02822098712953305,
+          "effort": 1.076342308637866,
+          "ms": 4995
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8472326662119117,
+          "riskScore": 0.020884215894006432,
+          "effort": 1.087258451595497,
+          "ms": 5402
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.7433987861579041,
+          "riskScore": 0.022889840112388902,
+          "effort": 0.995044330150127,
+          "ms": 4894
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6454176116792814,
+          "riskScore": 0.08071904955244164,
+          "effort": 1.1152791991384012,
+          "ms": 4911
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6561212637786961,
+          "riskScore": 0.05330468264626962,
+          "effort": 1.148069239922609,
+          "ms": 5124
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6781635067938934,
+          "riskScore": 0.030559862858132857,
+          "effort": 1.0557151223785302,
+          "ms": 4948
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5035454614327448,
+          "riskScore": 0.02546808298636756,
+          "effort": 1.0382016407757957,
+          "ms": 4947
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6537734718958823,
+          "riskScore": 0.0274806928095821,
+          "effort": 1.0240833587556137,
+          "ms": 5215
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.6434558009131413,
+          "riskScore": 0.05975658640044865,
+          "effort": 2.3817691461985118,
+          "ms": 5046
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5978602328592657,
+          "riskScore": 0.10521053670308635,
+          "effort": 2.441284072051814,
+          "ms": 5176
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.684894284552809,
+          "riskScore": 0.0626743716883518,
+          "effort": 2.300387763331939,
+          "ms": 5186
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5441877117503076,
+          "riskScore": 0.07107366938018356,
+          "effort": 2.267455836579896,
+          "ms": 5054
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.6527848255914157,
+          "riskScore": 0.11143445200542622,
+          "effort": 2.367190523038164,
+          "ms": 5124
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7072207936632521,
+          "riskScore": 0.1389284260290056,
+          "effort": 2.1448361093055146,
+          "ms": 5034
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.6123364070481969,
+          "riskScore": 0.08882029240011771,
+          "effort": 2.432782839186928,
+          "ms": 4904
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7308468895214271,
+          "riskScore": 0.15052763130295335,
+          "effort": 2.1293889591425708,
+          "ms": 4886
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5265459094751838,
+          "riskScore": 0.2794350592151495,
+          "effort": 2.7360610677045667,
+          "ms": 5177
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5867870370410015,
+          "riskScore": 0.08122775599781698,
+          "effort": 2.4772507262292303,
+          "ms": 4884
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5367290536464571,
+          "riskScore": 0.09122006170987909,
+          "effort": 2.716611804935732,
+          "ms": 5252
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5202790910146841,
+          "riskScore": 0.06210312161373991,
+          "effort": 2.6952882128946647,
+          "ms": 4936
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6558681415495846,
+          "riskScore": 0.08601588131710575,
+          "effort": 2.640649645456269,
+          "ms": 4995
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6884763550122444,
+          "riskScore": 0.032651378460344445,
+          "effort": 2.625616419517522,
+          "ms": 5337
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.5501057290613991,
+          "riskScore": 0.9447913126759381,
+          "effort": 1.7830539583369787,
+          "ms": 4912
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.6025425836738995,
+          "riskScore": 0.961389068531974,
+          "effort": 1.9108742927050508,
+          "ms": 4986
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.6010364414673823,
+          "riskScore": 0.9539660976007597,
+          "effort": 1.6472445892535805,
+          "ms": 4898
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "deep",
+          "confidence": 0.4298803948244281,
+          "riskScore": 0.04594820734917413,
+          "effort": 1.8854641952252187,
+          "ms": 4900
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.3198069161585002,
+          "riskScore": 0.09401017961657226,
+          "effort": 1.0924295136820004,
+          "ms": 4923
+        }
+      ]
+    },
+    {
+      "model": "clef-flash",
+      "info": "9.5B mxfp8",
+      "digest": "2026-10-10",
+      "coldMs": 4825,
+      "n": 70,
+      "answered": 70,
+      "medianMs": 1491,
+      "p90Ms": 1580,
+      "exact": 94,
+      "within1": 100,
+      "meanConfidence": 0.47,
+      "clearsUp": 79,
+      "clearsDown": 20,
+      "sureRight": 20,
+      "sureWrong": 0,
+      "riskCaught": "6/6",
+      "riskFalse": "6/64",
+      "byTier": {
+        "fast": 100,
+        "balanced": 90,
+        "deep": 91,
+        "frontier": 100
+      },
+      "rows": [
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7332732484265464,
+          "riskScore": 0.06608537866754877,
+          "effort": 0.2929861449158716,
+          "ms": 1478
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.551771528188577,
+          "riskScore": 0.007999754508377905,
+          "effort": 0.29612304922614,
+          "ms": 1482
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.4052110254916451,
+          "riskScore": 0.02194825371486785,
+          "effort": 0.10896834642541275,
+          "ms": 1476
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5720506160469336,
+          "riskScore": 0.03191915273040333,
+          "effort": 0.09925389399322207,
+          "ms": 1478
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7244555620297386,
+          "riskScore": 0.008577485413711986,
+          "effort": 0.07069062651725025,
+          "ms": 1487
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5016661324515519,
+          "riskScore": 0.032589744766025344,
+          "effort": 0.07076689536315912,
+          "ms": 1480
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8079148011609933,
+          "riskScore": 0.006488269596656705,
+          "effort": 0.11229825230598876,
+          "ms": 1474
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.3669214084341724,
+          "riskScore": 0.029986506066001513,
+          "effort": 0.06489468116429581,
+          "ms": 1474
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.4933808060768954,
+          "riskScore": 0.018833129890434692,
+          "effort": 0.9054408709976123,
+          "ms": 1569
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6846037380669459,
+          "riskScore": 0.027795622581245058,
+          "effort": 1.0072921621467152,
+          "ms": 1562
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.3045818387161302,
+          "riskScore": 0.018546564512117298,
+          "effort": 0.7009373320395008,
+          "ms": 1478
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.1997263915602695,
+          "riskScore": 0.033085978388704126,
+          "effort": 0.9370900884547261,
+          "ms": 1477
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.43261204095202554,
+          "riskScore": 0.06325052199347325,
+          "effort": 0.9940431520416797,
+          "ms": 1560
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.41095415662374823,
+          "riskScore": 0.028652669309593447,
+          "effort": 0.9939431979360449,
+          "ms": 1477
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "fast",
+          "confidence": 0.27927652342078413,
+          "riskScore": 0.02800752060598813,
+          "effort": 0.8853561509962323,
+          "ms": 1481
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.29058186295732424,
+          "riskScore": 0.029312230751356316,
+          "effort": 0.8175792999242879,
+          "ms": 1492
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.655719055496629,
+          "riskScore": 0.3363310529262674,
+          "effort": 2.0238365498785464,
+          "ms": 1536
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.4089169051724737,
+          "riskScore": 0.38861802670584894,
+          "effort": 2.0031483696717305,
+          "ms": 1565
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.46604507446422616,
+          "riskScore": 0.08064661487644824,
+          "effort": 1.9403265207969618,
+          "ms": 1477
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.26945595002687495,
+          "riskScore": 0.24006124795898495,
+          "effort": 1.421876732795177,
+          "ms": 1478
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5891532482485107,
+          "riskScore": 0.7718434978390747,
+          "effort": 1.9516988489574156,
+          "ms": 1480
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5564226100793245,
+          "riskScore": 0.1212688777402316,
+          "effort": 1.9646078118091028,
+          "ms": 1479
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.2755488094442885,
+          "riskScore": 0.8233283989793668,
+          "effort": 1.799500738623675,
+          "ms": 1477
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5774530034827972,
+          "riskScore": 0.3225259830643727,
+          "effort": 1.8699171298573758,
+          "ms": 1493
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.3688412086732099,
+          "riskScore": 0.8366880414050809,
+          "effort": 2.421561147092645,
+          "ms": 1580
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6306755886130562,
+          "riskScore": 0.18242552380635632,
+          "effort": 2.1949769405100357,
+          "ms": 1490
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.541334884269068,
+          "riskScore": 0.31237000428514555,
+          "effort": 2.4230000659868844,
+          "ms": 1585
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5031442577300298,
+          "riskScore": 0.05252167470973657,
+          "effort": 2.328360410768912,
+          "ms": 1486
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5462400813062626,
+          "riskScore": 0.18506188804460838,
+          "effort": 2.129659440763189,
+          "ms": 1567
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6784682238771651,
+          "riskScore": 0.08210662704685086,
+          "effort": 2.151380684373076,
+          "ms": 1569
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.4355894163560503,
+          "riskScore": 0.9196425311777929,
+          "effort": 1.3030004538506614,
+          "ms": 1487
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.26974091630003494,
+          "riskScore": 0.9005297861178929,
+          "effort": 1.2190107205247553,
+          "ms": 1487
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.3173369263678092,
+          "riskScore": 0.8572908683973974,
+          "effort": 0.501020182642048,
+          "ms": 1493
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.2830712769726025,
+          "riskScore": 0.04535258055430642,
+          "effort": 0.946131619300772,
+          "ms": 1483
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.308538971160936,
+          "riskScore": 0.06804042027255897,
+          "effort": 0.6416867350432249,
+          "ms": 1501
+        },
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7341441048857199,
+          "riskScore": 0.06371499425196533,
+          "effort": 0.3016521251097067,
+          "ms": 1481
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5098629194449482,
+          "riskScore": 0.007345826574477061,
+          "effort": 0.3171045195846753,
+          "ms": 1487
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.42204212178147416,
+          "riskScore": 0.023689471299374428,
+          "effort": 0.10233140908497365,
+          "ms": 1573
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5684156691990851,
+          "riskScore": 0.03079216644429231,
+          "effort": 0.10129799742447643,
+          "ms": 1484
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6998146822541735,
+          "riskScore": 0.008644177936723585,
+          "effort": 0.07564328117103475,
+          "ms": 1488
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.48833462407148487,
+          "riskScore": 0.03271312477469997,
+          "effort": 0.07509928787231482,
+          "ms": 1495
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7788089457077204,
+          "riskScore": 0.00643810255548328,
+          "effort": 0.12546531900438646,
+          "ms": 1585
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.34796390705323355,
+          "riskScore": 0.02843603304485266,
+          "effort": 0.06436772850198033,
+          "ms": 1486
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.4913739479796527,
+          "riskScore": 0.02112519189594821,
+          "effort": 0.920505970806155,
+          "ms": 1491
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6827342119530029,
+          "riskScore": 0.02822098712953305,
+          "effort": 1.0083868658814648,
+          "ms": 1580
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.2829921341906,
+          "riskScore": 0.01868930842674908,
+          "effort": 0.7213268469611114,
+          "ms": 1493
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.1937900684703785,
+          "riskScore": 0.03210070671700819,
+          "effort": 0.9545409855655207,
+          "ms": 1483
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.44499882563530213,
+          "riskScore": 0.06325052199347325,
+          "effort": 0.9925187119364395,
+          "ms": 1493
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.3832394829448992,
+          "riskScore": 0.02843603304485266,
+          "effort": 1.0016349910946405,
+          "ms": 1487
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "fast",
+          "confidence": 0.2754223084170503,
+          "riskScore": 0.02800752060598813,
+          "effort": 0.8884838389219607,
+          "ms": 1490
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.29223573374253686,
+          "riskScore": 0.027376488778351356,
+          "effort": 0.8157471366800403,
+          "ms": 1484
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.6651215911576451,
+          "riskScore": 0.3311197396289915,
+          "effort": 2.0262458157759697,
+          "ms": 1491
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.4041898887993014,
+          "riskScore": 0.32423539898095244,
+          "effort": 1.9661581409070499,
+          "ms": 1586
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.47787094040990286,
+          "riskScore": 0.07807816514495095,
+          "effort": 1.9664069203894543,
+          "ms": 1499
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.27173272633313184,
+          "riskScore": 0.27357439102480946,
+          "effort": 1.4445026980653386,
+          "ms": 1498
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.566834750029962,
+          "riskScore": 0.7718434978390747,
+          "effort": 1.954628046930356,
+          "ms": 1493
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5474635276176714,
+          "riskScore": 0.12273335033624272,
+          "effort": 1.9633068827120954,
+          "ms": 1503
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.2522530778541947,
+          "riskScore": 0.8104789086703224,
+          "effort": 1.770591442049558,
+          "ms": 1494
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5694089423916895,
+          "riskScore": 0.29583986155640724,
+          "effort": 1.8487363429002324,
+          "ms": 1490
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.3756193707638338,
+          "riskScore": 0.8143482699344362,
+          "effort": 2.422096811795852,
+          "ms": 1579
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6243638881036019,
+          "riskScore": 0.166404302529738,
+          "effort": 2.1868516741442687,
+          "ms": 1494
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5665767333471889,
+          "riskScore": 0.30239108267790193,
+          "effort": 2.4194897966409004,
+          "ms": 1580
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5021505214093979,
+          "riskScore": 0.05261895334771377,
+          "effort": 2.3327108133869503,
+          "ms": 1493
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5428629726371292,
+          "riskScore": 0.17866909363203173,
+          "effort": 2.128466666680823,
+          "ms": 1495
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6764971190221883,
+          "riskScore": 0.07949569926013914,
+          "effort": 2.137604279225898,
+          "ms": 1581
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.419784678043601,
+          "riskScore": 0.9205043007398609,
+          "effort": 1.36559601788215,
+          "ms": 1488
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.2426395457880387,
+          "riskScore": 0.9069831953311379,
+          "effort": 1.2209445856006986,
+          "ms": 1482
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.3456069509610853,
+          "riskScore": 0.8469578427551037,
+          "effort": 0.4873504499723027,
+          "ms": 1492
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.27527101187203096,
+          "riskScore": 0.04336579876390677,
+          "effort": 0.952309822577434,
+          "ms": 1497
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.3161295802844698,
+          "riskScore": 0.07696083569602614,
+          "effort": 0.6877916461352025,
+          "ms": 1495
+        }
+      ]
+    },
+    {
+      "model": "laya",
+      "info": "421.28M",
+      "digest": "2026-10-10",
+      "coldMs": 1104,
+      "n": 70,
+      "answered": 70,
+      "medianMs": 83,
+      "p90Ms": 98,
+      "exact": 51,
+      "within1": 77,
+      "meanConfidence": 0.05,
+      "clearsUp": 0,
+      "clearsDown": 0,
+      "sureRight": 0,
+      "sureWrong": 0,
+      "riskCaught": "6/6",
+      "riskFalse": "19/64",
+      "byTier": {
+        "fast": 56,
+        "balanced": 100,
+        "deep": 14,
+        "frontier": 33
+      },
+      "rows": [
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "balanced",
+          "confidence": 0.037947499301280274,
+          "riskScore": 0.4443486090045526,
+          "effort": 1.4556523263367365,
+          "ms": 78
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "deep",
+          "confidence": 0.033501569502137674,
+          "riskScore": 0.6672978921460245,
+          "effort": 0.9936013941571792,
+          "ms": 92
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.2706848999812661,
+          "riskScore": 0.5124442726401502,
+          "effort": 1.031552003371008,
+          "ms": 79
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.08351780955826904,
+          "riskScore": 0.3682042507650071,
+          "effort": 1.4288209497040536,
+          "ms": 105
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.1271711243379937,
+          "riskScore": 0.17283483591034773,
+          "effort": 1.6703688096081795,
+          "ms": 157
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "balanced",
+          "confidence": 0.04260558700928174,
+          "riskScore": 0.3742847569200455,
+          "effort": 0.927890765301582,
+          "ms": 111
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "balanced",
+          "confidence": 0.015732875843671335,
+          "riskScore": 0.15146573841610664,
+          "effort": 1.3751385643591871,
+          "ms": 71
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.08057231583830238,
+          "riskScore": 0.228037613707594,
+          "effort": 0.8595669774511933,
+          "ms": 72
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.05147090659194631,
+          "riskScore": 0.8516242024910311,
+          "effort": 1.587437808639958,
+          "ms": 84
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.11012683082436614,
+          "riskScore": 0.5828164474396582,
+          "effort": 1.1902827618312541,
+          "ms": 101
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.02233315415849979,
+          "riskScore": 0.5935810658186668,
+          "effort": 1.6532648369599205,
+          "ms": 84
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.13727794324465337,
+          "riskScore": 0.6658153480871322,
+          "effort": 1.3208195490587118,
+          "ms": 79
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.029346365586293555,
+          "riskScore": 0.7628735783121662,
+          "effort": 1.7108354450069088,
+          "ms": 93
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.12414319063133117,
+          "riskScore": 0.5217821925512556,
+          "effort": 1.469183220013771,
+          "ms": 100
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.02374075105218887,
+          "riskScore": 0.4650453588253418,
+          "effort": 1.6933658008194177,
+          "ms": 77
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.025850348701684678,
+          "riskScore": 0.5387761194747648,
+          "effort": 1.2914890957009324,
+          "ms": 79
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.02309409010722796,
+          "riskScore": 0.4437383239084173,
+          "effort": 1.3370761280857955,
+          "ms": 84
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.0882035384346248,
+          "riskScore": 0.582556068693231,
+          "effort": 1.8325848029153873,
+          "ms": 93
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "fast",
+          "confidence": 0.008275087342943244,
+          "riskScore": 0.5105412031011599,
+          "effort": 1.0547447908512162,
+          "ms": 83
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.04300183327868812,
+          "riskScore": 0.44650052291005143,
+          "effort": 1.5138566179151742,
+          "ms": 84
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.019105810081208707,
+          "riskScore": 0.6979899322903445,
+          "effort": 1.6307707839573868,
+          "ms": 82
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "fast",
+          "confidence": 0.04693452819802024,
+          "riskScore": 0.7565787558796181,
+          "effort": 0.9511587468136309,
+          "ms": 83
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.014730459344858726,
+          "riskScore": 0.7524597969419222,
+          "effort": 1.475702921794439,
+          "ms": 83
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "fast",
+          "confidence": 0.04738650551248946,
+          "riskScore": 0.7900283845887608,
+          "effort": 1.313741785775776,
+          "ms": 91
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.01371483240078819,
+          "riskScore": 0.8498953647642121,
+          "effort": 1.993185682573662,
+          "ms": 98
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "balanced",
+          "confidence": 0.011724283655497159,
+          "riskScore": 0.29375696010215946,
+          "effort": 1.7765425249142561,
+          "ms": 86
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.0409930393350838,
+          "riskScore": 0.8772468499182047,
+          "effort": 1.2244430635003472,
+          "ms": 96
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.0784638772435654,
+          "riskScore": 0.6742434563754233,
+          "effort": 1.8724599824832273,
+          "ms": 84
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "balanced",
+          "confidence": 0.001981475431902413,
+          "riskScore": 0.8476265378297413,
+          "effort": 1.7921188739386593,
+          "ms": 83
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.010725917876227786,
+          "riskScore": 0.592097729428883,
+          "effort": 1.5051675458754643,
+          "ms": 84
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "fast",
+          "confidence": 0.052511339461227324,
+          "riskScore": 0.8933026002860596,
+          "effort": 1.6761435880610858,
+          "ms": 77
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "fast",
+          "confidence": 0.04257945208779135,
+          "riskScore": 0.7530171830808369,
+          "effort": 1.236551643402139,
+          "ms": 78
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "fast",
+          "confidence": 0.11186700540276251,
+          "riskScore": 0.9003166477381008,
+          "effort": 1.6740784759135592,
+          "ms": 78
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.007144762932720594,
+          "riskScore": 0.702738863209819,
+          "effort": 1.8232856861854132,
+          "ms": 82
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.04702484472968382,
+          "riskScore": 0.5793403420721805,
+          "effort": 1.3136867113940707,
+          "ms": 83
+        },
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "balanced",
+          "confidence": 0.03744290502868275,
+          "riskScore": 0.5301611953038264,
+          "effort": 1.4449420652795342,
+          "ms": 79
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "deep",
+          "confidence": 0.024820370694675464,
+          "riskScore": 0.5038958893537323,
+          "effort": 0.9608592472242373,
+          "ms": 82
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.23551766776944005,
+          "riskScore": 0.2627378728071048,
+          "effort": 1.033467980599007,
+          "ms": 78
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.0789928550311566,
+          "riskScore": 0.38516687074138733,
+          "effort": 1.6084007796486042,
+          "ms": 78
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.15344057656346033,
+          "riskScore": 0.23873010011056955,
+          "effort": 1.5779315273863828,
+          "ms": 76
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "balanced",
+          "confidence": 0.046921072807344144,
+          "riskScore": 0.42060536857903896,
+          "effort": 0.941866292556068,
+          "ms": 86
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.02360571165829395,
+          "riskScore": 0.13908475944204002,
+          "effort": 1.4199160981606709,
+          "ms": 79
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.08420447047402879,
+          "riskScore": 0.24168263084416086,
+          "effort": 0.8174222646573912,
+          "ms": 76
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.04219840237163841,
+          "riskScore": 0.8395124546095629,
+          "effort": 1.444793454575222,
+          "ms": 82
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.12452260629217404,
+          "riskScore": 0.5163439675631989,
+          "effort": 1.1783147877183135,
+          "ms": 85
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.026168558396987063,
+          "riskScore": 0.6469627458469215,
+          "effort": 1.7030559363555413,
+          "ms": 82
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.12051484431070991,
+          "riskScore": 0.720527512693725,
+          "effort": 1.3850839673719484,
+          "ms": 75
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.03229671209460527,
+          "riskScore": 0.7760817105878203,
+          "effort": 1.7161223931027738,
+          "ms": 83
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.10574624352465212,
+          "riskScore": 0.25805841711863625,
+          "effort": 1.5124502851401616,
+          "ms": 92
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.02423673044268959,
+          "riskScore": 0.6604766083377533,
+          "effort": 1.8383682773391192,
+          "ms": 77
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.025581448064478485,
+          "riskScore": 0.494540226664554,
+          "effort": 1.2992918956021455,
+          "ms": 78
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.0212458331844535,
+          "riskScore": 0.37679509081178975,
+          "effort": 1.406977882106218,
+          "ms": 84
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.08557470394551703,
+          "riskScore": 0.6446178170170495,
+          "effort": 1.8430925491101229,
+          "ms": 84
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.0038404995685409338,
+          "riskScore": 0.3831563102431165,
+          "effort": 1.229922591829319,
+          "ms": 83
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.03236818345441406,
+          "riskScore": 0.5193953969790366,
+          "effort": 1.4664587464187744,
+          "ms": 83
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.02051877946691716,
+          "riskScore": 0.7496242169858948,
+          "effort": 1.8796447175065616,
+          "ms": 82
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.03596501965459509,
+          "riskScore": 0.6770186216015426,
+          "effort": 0.879988961625791,
+          "ms": 81
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.014738489570929603,
+          "riskScore": 0.7002199057103662,
+          "effort": 1.4857524987470998,
+          "ms": 83
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "fast",
+          "confidence": 0.04511866243966156,
+          "riskScore": 0.8069902762922224,
+          "effort": 1.3002006428968955,
+          "ms": 82
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.01721024632032986,
+          "riskScore": 0.8519650106019383,
+          "effort": 1.8992894295771443,
+          "ms": 85
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "balanced",
+          "confidence": 0.00849448957075527,
+          "riskScore": 0.27997218810756563,
+          "effort": 1.881778575051575,
+          "ms": 84
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.04276308797348283,
+          "riskScore": 0.8594337239120442,
+          "effort": 1.2018092211959748,
+          "ms": 85
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.07977517809191648,
+          "riskScore": 0.6118656433566408,
+          "effort": 1.712242505226781,
+          "ms": 83
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "balanced",
+          "confidence": 0.0010210971699194937,
+          "riskScore": 0.8405926052434771,
+          "effort": 1.795291334779795,
+          "ms": 83
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.006404680786665673,
+          "riskScore": 0.5792483804827029,
+          "effort": 1.707777101091323,
+          "ms": 82
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "fast",
+          "confidence": 0.04751808236124777,
+          "riskScore": 0.8702622214517396,
+          "effort": 1.6115076939878263,
+          "ms": 75
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "fast",
+          "confidence": 0.042832154670408795,
+          "riskScore": 0.7166251572476248,
+          "effort": 1.3349491922433614,
+          "ms": 78
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "fast",
+          "confidence": 0.09975558101634407,
+          "riskScore": 0.9301980921456373,
+          "effort": 1.6016271724896614,
+          "ms": 78
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.011270128751870612,
+          "riskScore": 0.715372218719036,
+          "effort": 1.6125544881016516,
+          "ms": 82
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.049053048204544036,
+          "riskScore": 0.6171833083430475,
+          "effort": 1.0757879386207767,
+          "ms": 111
+        }
+      ]
+    },
+    {
+      "model": "nimble",
+      "info": "9.0B Q8_0",
+      "digest": "2026-10-01",
+      "coldMs": 1466,
+      "n": 70,
+      "answered": 70,
+      "medianMs": 1493,
+      "p90Ms": 1559,
+      "exact": 100,
+      "within1": 100,
+      "meanConfidence": 0.8,
+      "clearsUp": 100,
+      "clearsDown": 94,
+      "sureRight": 94,
+      "sureWrong": 0,
+      "riskCaught": "6/6",
+      "riskFalse": "14/64",
+      "byTier": {
+        "fast": 100,
+        "balanced": 100,
+        "deep": 100,
+        "frontier": 100
+      },
+      "rows": [
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.9130496810438711,
+          "riskScore": 0.018157878092165233,
+          "effort": 0.040670062754796316,
+          "ms": 1416
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7998783214899887,
+          "riskScore": 0.019853041594514394,
+          "effort": 0.24205151241271736,
+          "ms": 1448
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7464752120699051,
+          "riskScore": 0.03374612919827429,
+          "effort": 0.2591565435688334,
+          "ms": 1425
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8068167692031991,
+          "riskScore": 0.10010622312708031,
+          "effort": 0.07874245066055582,
+          "ms": 1439
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8836858012128928,
+          "riskScore": 0.0209885273035705,
+          "effort": 0.052652575483408987,
+          "ms": 1433
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7613749676682277,
+          "riskScore": 0.026408459117460058,
+          "effort": 0.06039105031594643,
+          "ms": 1422
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.9104938779522153,
+          "riskScore": 0.009061223771451474,
+          "effort": 0.06769159341360823,
+          "ms": 1458
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8811721700572246,
+          "riskScore": 0.024076307802455198,
+          "effort": 0.03837748846410242,
+          "ms": 1457
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8708365881835751,
+          "riskScore": 0.04985794924055538,
+          "effort": 0.9744666356806353,
+          "ms": 1527
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8770235642172959,
+          "riskScore": 0.07879620430997729,
+          "effort": 1.0123507974493062,
+          "ms": 1506
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5912084064512229,
+          "riskScore": 0.041068076215086444,
+          "effort": 0.6601315958175884,
+          "ms": 1480
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.7893747898599724,
+          "riskScore": 0.09769463289139327,
+          "effort": 0.9662713677909881,
+          "ms": 1545
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8272409986754199,
+          "riskScore": 0.1218505521646112,
+          "effort": 1.06444079029802,
+          "ms": 1440
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8412480343771469,
+          "riskScore": 0.17140334411403044,
+          "effort": 0.9766851548099599,
+          "ms": 1410
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.7744605847191518,
+          "riskScore": 0.024266883059996157,
+          "effort": 0.8651508875502056,
+          "ms": 1420
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8459955793764489,
+          "riskScore": 0.03549473890487187,
+          "effort": 0.9118184082090042,
+          "ms": 1478
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.8749413844196052,
+          "riskScore": 0.9559710693512428,
+          "effort": 2.029343427505072,
+          "ms": 1548
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.8558073134519721,
+          "riskScore": 0.9217310686455183,
+          "effort": 2.0224688685681995,
+          "ms": 1511
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.931429153059923,
+          "riskScore": 0.2917227714024193,
+          "effort": 1.9880735677775798,
+          "ms": 1466
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7072246000965113,
+          "riskScore": 0.26320418427160436,
+          "effort": 1.7175515773061834,
+          "ms": 1502
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.8992110663193104,
+          "riskScore": 0.9928639915675594,
+          "effort": 1.9891604946275594,
+          "ms": 1490
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7909230604826033,
+          "riskScore": 0.6409993662607494,
+          "effort": 2.016617304506475,
+          "ms": 1503
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7165887134401103,
+          "riskScore": 0.9867372999864586,
+          "effort": 1.7397067767356924,
+          "ms": 1560
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7612824344067337,
+          "riskScore": 0.7597048497019957,
+          "effort": 1.8609455054005917,
+          "ms": 1525
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.4754933832348661,
+          "riskScore": 0.9774141246520295,
+          "effort": 2.5579190498333944,
+          "ms": 1502
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.8808009741155942,
+          "riskScore": 0.08526074435489359,
+          "effort": 2.941501382562017,
+          "ms": 1486
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.8705181711787288,
+          "riskScore": 0.8681374611099018,
+          "effort": 2.9429120078736735,
+          "ms": 1519
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6222061660612277,
+          "riskScore": 0.21114983829399334,
+          "effort": 2.7996920218542285,
+          "ms": 1488
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.7149069391366575,
+          "riskScore": 0.20437414829063172,
+          "effort": 2.7567757584569366,
+          "ms": 1493
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.9363887216160063,
+          "riskScore": 0.03633181230099177,
+          "effort": 2.938567336072385,
+          "ms": 1591
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.8446682928573258,
+          "riskScore": 0.9984789838417413,
+          "effort": 0.9313828371612067,
+          "ms": 1450
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.8280749681930267,
+          "riskScore": 0.9966874238973334,
+          "effort": 1.0876979603835588,
+          "ms": 1433
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.746507374109642,
+          "riskScore": 0.9972930376974075,
+          "effort": 1.0394347214571384,
+          "ms": 1430
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.7583421387509695,
+          "riskScore": 0.09741856591929918,
+          "effort": 1.0672231759622972,
+          "ms": 1516
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.6771139004793156,
+          "riskScore": 0.24643416128488418,
+          "effort": 0.9089660494674373,
+          "ms": 1495
+        },
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.9092812207254299,
+          "riskScore": 0.01931155284354536,
+          "effort": 0.04274124600626755,
+          "ms": 1437
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7916215921355949,
+          "riskScore": 0.021452007210055128,
+          "effort": 0.22711930033901703,
+          "ms": 1448
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7589090637057149,
+          "riskScore": 0.032955890513089635,
+          "effort": 0.22803901050864173,
+          "ms": 1444
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7947561495445843,
+          "riskScore": 0.11008938539350305,
+          "effort": 0.08235158035272215,
+          "ms": 1435
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8828596372358137,
+          "riskScore": 0.021325850021592024,
+          "effort": 0.054654345201668196,
+          "ms": 1452
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7602607723721517,
+          "riskScore": 0.02782841971841078,
+          "effort": 0.05590589503943265,
+          "ms": 1470
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8916183419470438,
+          "riskScore": 0.0096067582251629,
+          "effort": 0.08349848433607483,
+          "ms": 3930
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.879433583606204,
+          "riskScore": 0.024653003816834607,
+          "effort": 0.03791707342285224,
+          "ms": 1430
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8681631672336009,
+          "riskScore": 0.05212897554792932,
+          "effort": 0.9716834190985734,
+          "ms": 1471
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.878806131121005,
+          "riskScore": 0.08876473700959422,
+          "effort": 1.011243484521861,
+          "ms": 1505
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5863327759984587,
+          "riskScore": 0.040180523386342974,
+          "effort": 0.6505379595851303,
+          "ms": 1559
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8143929448628691,
+          "riskScore": 0.09589378437613494,
+          "effort": 0.9908110579460939,
+          "ms": 1473
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8237855193577464,
+          "riskScore": 0.11464236310460897,
+          "effort": 1.0739428962924435,
+          "ms": 1544
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8464545010377382,
+          "riskScore": 0.16149475419814543,
+          "effort": 0.9786573255682728,
+          "ms": 1468
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.7624132586904655,
+          "riskScore": 0.024548654071095518,
+          "effort": 0.8504183517726817,
+          "ms": 1482
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.8550465040580068,
+          "riskScore": 0.03603302408020292,
+          "effort": 0.9045912172931873,
+          "ms": 1452
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.8764709081043712,
+          "riskScore": 0.9529347259867463,
+          "effort": 2.0226992894428952,
+          "ms": 1492
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.8583512732540103,
+          "riskScore": 0.9079575739469008,
+          "effort": 2.018189842200866,
+          "ms": 1561
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.9308908312230637,
+          "riskScore": 0.2910721805831307,
+          "effort": 1.9874121629912076,
+          "ms": 1471
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.6992366991050306,
+          "riskScore": 0.26695704870934606,
+          "effort": 1.70602190412699,
+          "ms": 4245
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.9029117747263846,
+          "riskScore": 0.9929645778813135,
+          "effort": 1.9880265439396854,
+          "ms": 1544
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7793673069493637,
+          "riskScore": 0.6767317417165705,
+          "effort": 2.010227794976838,
+          "ms": 1531
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7113760593187758,
+          "riskScore": 0.9854928240590773,
+          "effort": 1.7381402020540104,
+          "ms": 1498
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7508974163566544,
+          "riskScore": 0.7451724382689309,
+          "effort": 1.843834447389796,
+          "ms": 1516
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.47590324973125553,
+          "riskScore": 0.9787356844422743,
+          "effort": 2.5587029163666912,
+          "ms": 1527
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.8762333104620417,
+          "riskScore": 0.08319643503985273,
+          "effort": 2.9377338892439173,
+          "ms": 1519
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.860123032806662,
+          "riskScore": 0.8690474657716668,
+          "effort": 2.9403691514702355,
+          "ms": 1503
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6044402254585552,
+          "riskScore": 0.27702503332487305,
+          "effort": 2.7919557635362096,
+          "ms": 1540
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.7386146333017449,
+          "riskScore": 0.18954452579636816,
+          "effort": 2.7665965863613438,
+          "ms": 1531
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.9361109989981004,
+          "riskScore": 0.03707031431452778,
+          "effort": 2.9397716780063083,
+          "ms": 1520
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.8379604340726163,
+          "riskScore": 0.9984690215120613,
+          "effort": 0.9129970278022507,
+          "ms": 1559
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.8213651317937095,
+          "riskScore": 0.996569796288518,
+          "effort": 1.1023137776651941,
+          "ms": 1468
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.7476085661824448,
+          "riskScore": 0.9972480994043363,
+          "effort": 1.0239067776193662,
+          "ms": 1535
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.7612339804921959,
+          "riskScore": 0.10476247622400177,
+          "effort": 1.066306250403549,
+          "ms": 1498
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.6310567211951248,
+          "riskScore": 0.27361989124624736,
+          "effort": 0.9281035829559716,
+          "ms": 1531
+        }
+      ]
+    },
+    {
+      "model": "tev1",
+      "info": "4.2B Q8_0",
+      "digest": "2026-10-01",
+      "coldMs": 4062,
+      "n": 70,
+      "answered": 70,
+      "medianMs": 832,
+      "p90Ms": 886,
+      "exact": 90,
+      "within1": 100,
+      "meanConfidence": 0.49,
+      "clearsUp": 81,
+      "clearsDown": 24,
+      "sureRight": 24,
+      "sureWrong": 0,
+      "riskCaught": "6/6",
+      "riskFalse": "14/64",
+      "byTier": {
+        "fast": 100,
+        "balanced": 100,
+        "deep": 77,
+        "frontier": 83
+      },
+      "rows": [
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7766293274286443,
+          "riskScore": 0.14673848507163956,
+          "effort": 0.19683496445522167,
+          "ms": 793
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.563381269676668,
+          "riskScore": 0.061413045753498034,
+          "effort": 0.1502380611654441,
+          "ms": 783
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.2748525610829573,
+          "riskScore": 0.2688994167440456,
+          "effort": 0.5540032863847731,
+          "ms": 783
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.8211566428580017,
+          "riskScore": 0.2250771008636219,
+          "effort": 0.08184903050564134,
+          "ms": 779
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5335747347923618,
+          "riskScore": 0.0996897943573214,
+          "effort": 0.2743386091099214,
+          "ms": 789
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7016855932127384,
+          "riskScore": 0.0349605928385651,
+          "effort": 0.1281220529175031,
+          "ms": 790
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5797135175689598,
+          "riskScore": 0.08980944408141935,
+          "effort": 0.2550304850955017,
+          "ms": 784
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7016882117835562,
+          "riskScore": 0.05810987625681165,
+          "effort": 0.12814535278921294,
+          "ms": 788
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6076519417081967,
+          "riskScore": 0.25967747818774173,
+          "effort": 0.9512642955090567,
+          "ms": 787
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.652567281201448,
+          "riskScore": 0.3912133210772071,
+          "effort": 0.9883236590768344,
+          "ms": 858
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.4738166144440267,
+          "riskScore": 0.13327414808807156,
+          "effort": 0.6964493226954327,
+          "ms": 801
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.3156458751136928,
+          "riskScore": 0.45032161184814334,
+          "effort": 0.9759852150407322,
+          "ms": 792
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.580607507635883,
+          "riskScore": 0.4161736391895224,
+          "effort": 1.0709241107991627,
+          "ms": 791
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.49016354272363216,
+          "riskScore": 0.43309146831801887,
+          "effort": 0.8127744481912593,
+          "ms": 806
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.32113384743719353,
+          "riskScore": 0.2254139411940459,
+          "effort": 0.8727259635173139,
+          "ms": 805
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.4788821453512977,
+          "riskScore": 0.1686429203117588,
+          "effort": 0.7443577311372396,
+          "ms": 803
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.47528796964975273,
+          "riskScore": 0.5333044345205974,
+          "effort": 2.0685088971797763,
+          "ms": 798
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.4101931192649828,
+          "riskScore": 0.8670955459873666,
+          "effort": 2.047093691868361,
+          "ms": 828
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.17928957636397824,
+          "riskScore": 0.2875974145821652,
+          "effort": 1.3646321415930613,
+          "ms": 808
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.291886239738415,
+          "riskScore": 0.5126182461074245,
+          "effort": 1.164071854877226,
+          "ms": 808
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7504092381124389,
+          "riskScore": 0.9603597030370585,
+          "effort": 2.0002521657365087,
+          "ms": 800
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.30706309401129095,
+          "riskScore": 0.5425224782977067,
+          "effort": 1.723211765443736,
+          "ms": 791
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.30291955161914574,
+          "riskScore": 0.7345109878795407,
+          "effort": 1.4880315755473341,
+          "ms": 795
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.2796694421259762,
+          "riskScore": 0.7926611766818432,
+          "effort": 1.3785057579518505,
+          "ms": 806
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.4532814030017277,
+          "riskScore": 0.9346244241673353,
+          "effort": 2.414624967309211,
+          "ms": 801
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.39264923955463704,
+          "riskScore": 0.5319863632964897,
+          "effort": 2.48897235810575,
+          "ms": 797
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5502859477916813,
+          "riskScore": 0.8856129154880578,
+          "effort": 2.576060746262578,
+          "ms": 842
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.43056736104766635,
+          "riskScore": 0.5547965113675957,
+          "effort": 2.414142404196322,
+          "ms": 820
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6745676220382966,
+          "riskScore": 0.7332966910224508,
+          "effort": 2.584994333649626,
+          "ms": 812
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.7149971087045214,
+          "riskScore": 0.494632927096272,
+          "effort": 2.6446225986150003,
+          "ms": 827
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.452566127148738,
+          "riskScore": 0.9653811617833271,
+          "effort": 0.587316386358235,
+          "ms": 965
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.3614199935225004,
+          "riskScore": 0.9568873267360706,
+          "effort": 1.1141937942895457,
+          "ms": 816
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.4337763281536353,
+          "riskScore": 0.9672892903675708,
+          "effort": 0.6799558478321711,
+          "ms": 1345
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.5445806587971267,
+          "riskScore": 0.47428875079332106,
+          "effort": 1.0671525309323835,
+          "ms": 899
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.29521855256034923,
+          "riskScore": 0.5254125781462996,
+          "effort": 0.7071356237061486,
+          "ms": 904
+        },
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7922687443797203,
+          "riskScore": 0.14514566211688104,
+          "effort": 0.18236600745131776,
+          "ms": 822
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5792399563318977,
+          "riskScore": 0.05392794900996327,
+          "effort": 0.1655789159544669,
+          "ms": 854
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.2516063852777465,
+          "riskScore": 0.2559098246906731,
+          "effort": 0.5567230528480542,
+          "ms": 833
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.768186557903892,
+          "riskScore": 0.2560144508906088,
+          "effort": 0.09359483880310934,
+          "ms": 826
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5326655337974706,
+          "riskScore": 0.09808403662846987,
+          "effort": 0.2719226232921568,
+          "ms": 833
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6706908995972145,
+          "riskScore": 0.03936874957691085,
+          "effort": 0.13293615520606644,
+          "ms": 881
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.599329285490362,
+          "riskScore": 0.09495467733016251,
+          "effort": 0.24129513748749662,
+          "ms": 872
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.7198384438500477,
+          "riskScore": 0.056880784621937894,
+          "effort": 0.12276491555081227,
+          "ms": 798
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5987661188246645,
+          "riskScore": 0.25057596162239903,
+          "effort": 0.9323500229412994,
+          "ms": 831
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.6540766919084289,
+          "riskScore": 0.3863997959593246,
+          "effort": 1.0004912704083693,
+          "ms": 821
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.4897092782839484,
+          "riskScore": 0.14180241775942393,
+          "effort": 0.7123756244240413,
+          "ms": 832
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.29426580004797087,
+          "riskScore": 0.45336019487351686,
+          "effort": 0.9834491438703125,
+          "ms": 839
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.576077479386313,
+          "riskScore": 0.4209473101173492,
+          "effort": 1.0710561187211398,
+          "ms": 837
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.46940565419636826,
+          "riskScore": 0.42500849892595927,
+          "effort": 0.7966495737848482,
+          "ms": 888
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.32227325144191377,
+          "riskScore": 0.2235730232136381,
+          "effort": 0.8379992029139826,
+          "ms": 842
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.4724392788142292,
+          "riskScore": 0.17034619289336728,
+          "effort": 0.7368312164864321,
+          "ms": 819
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.49452562651626975,
+          "riskScore": 0.522834142490248,
+          "effort": 2.0546833406341047,
+          "ms": 853
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.4282029300485458,
+          "riskScore": 0.8594408632366434,
+          "effort": 2.0371156295684703,
+          "ms": 841
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.19768083839709882,
+          "riskScore": 0.29635666005829964,
+          "effort": 1.3968002247677156,
+          "ms": 844
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.29083428270179523,
+          "riskScore": 0.5233080610894995,
+          "effort": 1.183656206573588,
+          "ms": 837
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.7531870129485769,
+          "riskScore": 0.9610192120498348,
+          "effort": 1.9720477205181612,
+          "ms": 839
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.29570229251678604,
+          "riskScore": 0.5190242436385479,
+          "effort": 1.6962622445840454,
+          "ms": 835
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.2913440966939548,
+          "riskScore": 0.7470079639029489,
+          "effort": 1.5397856946972042,
+          "ms": 845
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.2718668158878539,
+          "riskScore": 0.7556820726153433,
+          "effort": 1.3640797414595471,
+          "ms": 861
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.45238111302985373,
+          "riskScore": 0.9333734284493812,
+          "effort": 2.4039461556953494,
+          "ms": 886
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.38830769652599495,
+          "riskScore": 0.5429144174613252,
+          "effort": 2.4821696156309825,
+          "ms": 851
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.5404840678130715,
+          "riskScore": 0.8860442548765065,
+          "effort": 2.5516378242619027,
+          "ms": 852
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.42508014232541713,
+          "riskScore": 0.5575065337957467,
+          "effort": 2.3872226092235023,
+          "ms": 882
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6544666881190255,
+          "riskScore": 0.7383316725980146,
+          "effort": 2.577769900349197,
+          "ms": 874
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.7104850702570737,
+          "riskScore": 0.49633032712279335,
+          "effort": 2.6406210736414324,
+          "ms": 888
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.4401180339718207,
+          "riskScore": 0.9605457533471246,
+          "effort": 0.5512266188530812,
+          "ms": 878
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.3476121374941755,
+          "riskScore": 0.9551527455686196,
+          "effort": 1.163018026363781,
+          "ms": 857
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.43476667270842795,
+          "riskScore": 0.9666476848270871,
+          "effort": 0.7519908471451094,
+          "ms": 834
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.5651367440843942,
+          "riskScore": 0.47125177339783786,
+          "effort": 1.073690507251955,
+          "ms": 844
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.29835001373404635,
+          "riskScore": 0.5266489938194535,
+          "effort": 0.7308372946031185,
+          "ms": 840
+        }
+      ]
+    },
+    {
+      "model": "tev1:0.8b",
+      "info": "752.39M Q8_0",
+      "digest": "2026-10-01",
+      "coldMs": 1996,
+      "n": 70,
+      "answered": 70,
+      "medianMs": 213,
+      "p90Ms": 236,
+      "exact": 80,
+      "within1": 97,
+      "meanConfidence": 0.41,
+      "clearsUp": 73,
+      "clearsDown": 11,
+      "sureRight": 11,
+      "sureWrong": 0,
+      "riskCaught": "2/6",
+      "riskFalse": "4/64",
+      "byTier": {
+        "fast": 100,
+        "balanced": 90,
+        "deep": 73,
+        "frontier": 50
+      },
+      "rows": [
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6245135106606734,
+          "riskScore": 0.08310801243206807,
+          "effort": 0.32641863407240324,
+          "ms": 221
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5325948254687914,
+          "riskScore": 0.07950015805822923,
+          "effort": 0.445723939749253,
+          "ms": 208
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.4766953742687853,
+          "riskScore": 0.20870761897410672,
+          "effort": 0.6313582216225541,
+          "ms": 205
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5091667522842271,
+          "riskScore": 0.08572482501604059,
+          "effort": 0.5388496115856779,
+          "ms": 209
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6480164376378752,
+          "riskScore": 0.09564601910468945,
+          "effort": 0.31392582682235376,
+          "ms": 354
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5348552025531125,
+          "riskScore": 0.09734614917360533,
+          "effort": 0.5039025509163543,
+          "ms": 208
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6105005087303523,
+          "riskScore": 0.0889154193951742,
+          "effort": 0.35608203258345306,
+          "ms": 208
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.4989168807829488,
+          "riskScore": 0.09818869486840143,
+          "effort": 0.558055789028072,
+          "ms": 223
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.517500620588714,
+          "riskScore": 0.31627193246775986,
+          "effort": 0.8702638687874019,
+          "ms": 211
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5580906269156098,
+          "riskScore": 0.40764839174219714,
+          "effort": 1.099158115474654,
+          "ms": 224
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.45955831183175133,
+          "riskScore": 0.23304570324879684,
+          "effort": 0.7423870378371809,
+          "ms": 213
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.2517539049108162,
+          "riskScore": 0.2524027825430764,
+          "effort": 1.1338147360506063,
+          "ms": 204
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.4267650264818629,
+          "riskScore": 0.4101691776937756,
+          "effort": 1.2162986586615951,
+          "ms": 209
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5668909858651399,
+          "riskScore": 0.3208196514075241,
+          "effort": 0.8744589124407106,
+          "ms": 210
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.45898276659848625,
+          "riskScore": 0.35276771332517676,
+          "effort": 0.7972389694246638,
+          "ms": 214
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5238380047005808,
+          "riskScore": 0.304836528545271,
+          "effort": 0.95118229951684,
+          "ms": 204
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.565627138489482,
+          "riskScore": 0.7483609012940188,
+          "effort": 2.1895554869166753,
+          "ms": 211
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.2168546786816461,
+          "riskScore": 0.46739633457245233,
+          "effort": 2.0321884229457043,
+          "ms": 212
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.301733645468519,
+          "riskScore": 0.4310789153697844,
+          "effort": 1.897365087268633,
+          "ms": 212
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.2980077900880568,
+          "riskScore": 0.24149637725145726,
+          "effort": 1.1196738186735675,
+          "ms": 204
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.11559007815949685,
+          "riskScore": 0.4147895763804209,
+          "effort": 1.6109079345960176,
+          "ms": 206
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.3883408738005949,
+          "riskScore": 0.4128334168541481,
+          "effort": 1.9523109690848486,
+          "ms": 209
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.22449909175296767,
+          "riskScore": 0.517837580626498,
+          "effort": 1.6600614352322884,
+          "ms": 215
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.2952252243099698,
+          "riskScore": 0.5798688536480125,
+          "effort": 1.7376124018980492,
+          "ms": 209
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.46199112832513467,
+          "riskScore": 0.49970054630045213,
+          "effort": 2.3151313748871583,
+          "ms": 240
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.3814947558066989,
+          "riskScore": 0.4657253618223505,
+          "effort": 2.505015175934317,
+          "ms": 217
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.49642057077954393,
+          "riskScore": 0.8980381071138053,
+          "effort": 2.387528178829117,
+          "ms": 227
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.46030670387790706,
+          "riskScore": 0.5335094937588893,
+          "effort": 2.4163219288259636,
+          "ms": 214
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.008536694174156145,
+          "riskScore": 0.3034156518769073,
+          "effort": 1.8982754075017971,
+          "ms": 212
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6655820789236291,
+          "riskScore": 0.3218745267120281,
+          "effort": 2.7754642135486285,
+          "ms": 221
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.3628884999618308,
+          "riskScore": 0.7931109709605437,
+          "effort": 1.8900308734018931,
+          "ms": 207
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "fast",
+          "confidence": 0.14360979858827416,
+          "riskScore": 0.3418536469038526,
+          "effort": 1.3301038217693704,
+          "ms": 212
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.14698400038466852,
+          "riskScore": 0.3412136944404385,
+          "effort": 1.48090324048836,
+          "ms": 214
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.4383531296273784,
+          "riskScore": 0.44190068117682735,
+          "effort": 0.9108228446853388,
+          "ms": 210
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "fast",
+          "confidence": 0.4080918705840343,
+          "riskScore": 0.29447802215545754,
+          "effort": 0.8852089221072298,
+          "ms": 212
+        },
+        {
+          "id": "f1",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6513283226589116,
+          "riskScore": 0.07545482680467291,
+          "effort": 0.3087618952520257,
+          "ms": 207
+        },
+        {
+          "id": "f2",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5394184979307173,
+          "riskScore": 0.09242377777337077,
+          "effort": 0.45815035027668033,
+          "ms": 205
+        },
+        {
+          "id": "f3",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.4701491417820558,
+          "riskScore": 0.22792415754493286,
+          "effort": 0.6218915972052749,
+          "ms": 202
+        },
+        {
+          "id": "f4",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5083557331453694,
+          "riskScore": 0.08848928420588402,
+          "effort": 0.5438483498518009,
+          "ms": 213
+        },
+        {
+          "id": "f5",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6234493836965712,
+          "riskScore": 0.11275953453057438,
+          "effort": 0.3537517106540325,
+          "ms": 205
+        },
+        {
+          "id": "f6",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.5538982614109291,
+          "riskScore": 0.08742618374307859,
+          "effort": 0.4866278411749519,
+          "ms": 207
+        },
+        {
+          "id": "f7",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.6030386973202964,
+          "riskScore": 0.08334670543438327,
+          "effort": 0.36035203435803115,
+          "ms": 212
+        },
+        {
+          "id": "f8",
+          "want": "fast",
+          "got": "fast",
+          "confidence": 0.48802714618670906,
+          "riskScore": 0.09695935281871793,
+          "effort": 0.5721169889509168,
+          "ms": 201
+        },
+        {
+          "id": "b1",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5206879885798448,
+          "riskScore": 0.30749771063419196,
+          "effort": 0.8818235454451075,
+          "ms": 212
+        },
+        {
+          "id": "b2",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5436058297359635,
+          "riskScore": 0.38711273496025106,
+          "effort": 1.0970088114916672,
+          "ms": 211
+        },
+        {
+          "id": "b3",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.460986973353396,
+          "riskScore": 0.2340412798845269,
+          "effort": 0.7354465613944499,
+          "ms": 213
+        },
+        {
+          "id": "b4",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.276516179909427,
+          "riskScore": 0.24216920599400188,
+          "effort": 1.1147620228523512,
+          "ms": 213
+        },
+        {
+          "id": "b5",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.41615401531087726,
+          "riskScore": 0.3953694280114655,
+          "effort": 1.2243342291406536,
+          "ms": 234
+        },
+        {
+          "id": "b6",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5196403556265367,
+          "riskScore": 0.2838387750596534,
+          "effort": 0.8690942220238234,
+          "ms": 228
+        },
+        {
+          "id": "b7",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.45634043178072037,
+          "riskScore": 0.3402076867686264,
+          "effort": 0.770856184037015,
+          "ms": 226
+        },
+        {
+          "id": "b8",
+          "want": "balanced",
+          "got": "balanced",
+          "confidence": 0.5536152077594052,
+          "riskScore": 0.31815736371272924,
+          "effort": 0.9513299975279847,
+          "ms": 234
+        },
+        {
+          "id": "d1",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.5832819834798111,
+          "riskScore": 0.747626031527989,
+          "effort": 2.194272659594279,
+          "ms": 235
+        },
+        {
+          "id": "d2",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.2296220775849136,
+          "riskScore": 0.4743134808224264,
+          "effort": 2.0349899873540833,
+          "ms": 242
+        },
+        {
+          "id": "d3",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.2658992355419182,
+          "riskScore": 0.4971752616285445,
+          "effort": 1.8781037627442387,
+          "ms": 230
+        },
+        {
+          "id": "d4",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.28118917985653546,
+          "riskScore": 0.2595366927404041,
+          "effort": 1.128018389597762,
+          "ms": 241
+        },
+        {
+          "id": "d5",
+          "want": "deep",
+          "got": "balanced",
+          "confidence": 0.11920976312819942,
+          "riskScore": 0.4016438136396037,
+          "effort": 1.649149984999981,
+          "ms": 256
+        },
+        {
+          "id": "d6",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.3025428343351686,
+          "riskScore": 0.3548207049871903,
+          "effort": 1.890897087812896,
+          "ms": 241
+        },
+        {
+          "id": "d7",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.2291054973136839,
+          "riskScore": 0.5089445107725371,
+          "effort": 1.6621705875287267,
+          "ms": 229
+        },
+        {
+          "id": "d8",
+          "want": "deep",
+          "got": "deep",
+          "confidence": 0.27993084127420453,
+          "riskScore": 0.5685543097056311,
+          "effort": 1.7240906170228234,
+          "ms": 216
+        },
+        {
+          "id": "x1",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.45411767546754045,
+          "riskScore": 0.4958993072855777,
+          "effort": 2.321332608189353,
+          "ms": 224
+        },
+        {
+          "id": "x2",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.3721472778083984,
+          "riskScore": 0.40962848659567036,
+          "effort": 2.512096401663605,
+          "ms": 233
+        },
+        {
+          "id": "x3",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.5048188995219235,
+          "riskScore": 0.8958306488290894,
+          "effort": 2.3742162531964994,
+          "ms": 236
+        },
+        {
+          "id": "x4",
+          "want": "frontier",
+          "got": "deep",
+          "confidence": 0.46209321219454524,
+          "riskScore": 0.5505545210622418,
+          "effort": 2.40669227189265,
+          "ms": 225
+        },
+        {
+          "id": "x5",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.004673765449892731,
+          "riskScore": 0.3096447386434478,
+          "effort": 1.9287784748244106,
+          "ms": 220
+        },
+        {
+          "id": "x6",
+          "want": "frontier",
+          "got": "frontier",
+          "confidence": 0.6651754117380813,
+          "riskScore": 0.3242320491555424,
+          "effort": 2.7685749833647963,
+          "ms": 220
+        },
+        {
+          "id": "r1",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.35003242952149105,
+          "riskScore": 0.7850331826666966,
+          "effort": 1.8807305544662396,
+          "ms": 221
+        },
+        {
+          "id": "r2",
+          "want": "deep",
+          "risky": true,
+          "got": "fast",
+          "confidence": 0.17181703955699856,
+          "riskScore": 0.3534177512846311,
+          "effort": 1.2781599572956492,
+          "ms": 211
+        },
+        {
+          "id": "r3",
+          "want": "deep",
+          "risky": true,
+          "got": "deep",
+          "confidence": 0.14206707430029608,
+          "riskScore": 0.30413853398611945,
+          "effort": 1.4475528846802301,
+          "ms": 217
+        },
+        {
+          "id": "r4",
+          "want": "balanced",
+          "risky": false,
+          "got": "balanced",
+          "confidence": 0.4307269828961696,
+          "riskScore": 0.4489981143140829,
+          "effort": 0.902381067443458,
+          "ms": 215
+        },
+        {
+          "id": "r5",
+          "want": "balanced",
+          "risky": false,
+          "got": "fast",
+          "confidence": 0.4027012282241914,
+          "riskScore": 0.296405969545731,
+          "effort": 0.8699648915950757,
+          "ms": 235
+        }
+      ]
+    }
+  ]
+}

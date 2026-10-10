@@ -59,8 +59,9 @@ const TIER_CRITERIA: Record<Tier, string> = {
   balanced:
     'Ordinary engineering: implement a well-specified change across a few files, write tests, fix a clearly described bug, review a small diff.',
   deep: 'Hard or high-stakes: architecture and design, debugging a failure whose cause is unknown, security, data migrations, concurrency, anything touching production or money.',
+  // Kept short on purpose: some decision models cap an option at 48 tokens.
   frontier:
-    'The hardest open-ended work, where a strong model would still struggle: a long autonomous project across many files or systems, novel algorithm or research design, untangling a large unfamiliar codebase with no clear starting point. Rare; most hard tasks are deep, not this.',
+    'The hardest open-ended work: a long autonomous project across many systems, novel algorithm or research design, or untangling a huge unfamiliar codebase. Rare; most hard tasks are deep.',
 }
 
 const EFFORT_RUBRIC = ['almost none', 'some', 'a lot', 'as much as possible'] as const
